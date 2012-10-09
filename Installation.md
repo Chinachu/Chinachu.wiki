@@ -41,4 +41,4 @@ sudo service chinachu-wui start
 
 
 ***
-2. Configuration へ進む
+[[Configuration]] へ進む
