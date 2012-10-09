@@ -1,1 +1,2 @@
-Welcome to the Chinachu wiki!
+1. [[Installation]]
+2. [[Configuration]]
