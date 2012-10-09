@@ -1,25 +1,25 @@
-## Quick Installation (Debian Squeeze)
+### Quick Installation (Debian Squeeze)
 
-### 必要なパッケージ等
+必要なパッケージ等
 ```
 sudo apt-get install build-essential curl git-core libssl-dev
 sudo apt-get install ffmpeg
 ```
 
-### 実行ユーザーを作る (任意)
+実行ユーザーを作る (任意)
 ```
 sudo adduser chinachu
 sudo -i -u chinachu
 ```
 
-### gitからクローン・インストール
+gitからクローン・インストール
 ```
 git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
 cd ~/chinachu/
 ./chinachu installer
 ```
 
-### システムへのLSB Init Script設定
+システムへのLSB Init Script設定
 ```
 ./chinachu service operator initscript > /tmp/chinachu-operator
 ./chinachu service wui initscript > /tmp/chinachu-wui
@@ -33,12 +33,11 @@ sudo insserv chinachu-operator
 sudo insserv chinachu-wui
 ```
 
-### サービスを開始
+サービスを開始
 ```
 sudo service chinachu-operator start
 sudo service chinachu-wui start
 ```
-
 
 ***
 [[Configuration]] へ進む
