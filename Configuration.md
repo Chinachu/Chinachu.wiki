@@ -1,4 +1,4 @@
-## 設定ファイル一覧
+## 設定ファイル
 * config.json
 * rules.json
 上記ファイルが存在しない場合は、_hoge_.sample.jsonから**コピー**してください。
@@ -27,3 +27,11 @@ operTweeterAuth|object     |            |no    |[[Configuration/operTweeter]]
 operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
 
 ### rules.json
+配列として次のプロパティのあるオブジェクトを無制限に指定することができます
+
+キー           |種類       |例              |説明
+---------------|-----------|----------------|-----
+types          |array      |["GR", "BS"]    |放送波のタイプ。"GR", "BS", "CS", "EX"の中から指定する
+categories     |array      |["anime"]       |カテゴリー(=ジャンル)。[[Misc/List_of_Categories]]
+channels       |array      |["20", "BS_211"]|チャンネル。チャンネルキーまたはチャンネルIDで指定する
+ignore_channels|array      |["26", "BS_101"]|無視するチャンネル。
