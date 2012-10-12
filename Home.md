@@ -1,2 +1,4 @@
-1. [[Installation]]
-2. [[Configuration]]
+* [[Installation]]
+* [[Configuration]]
+* [[REST API]]
+* [[CLI]]
