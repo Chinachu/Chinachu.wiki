@@ -1,6 +1,7 @@
 ## 設定ファイル
 * config.json
 * rules.json
+
 上記ファイルが存在しない場合は、_hoge_.sample.jsonから**コピー**してください。
 
 ### config.json
