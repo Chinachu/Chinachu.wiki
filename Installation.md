@@ -38,6 +38,7 @@ sudo insserv chinachu-wui
 sudo service chinachu-operator start
 sudo service chinachu-wui start
 ```
+注意: chinachu-operatorは[[Configuration]]を完了させてから起動してください
 
 ***
 [[Configuration]] へ進む
