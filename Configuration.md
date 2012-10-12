@@ -30,9 +30,17 @@ operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
 ### rules.json
 配列として次のプロパティのあるオブジェクトを無制限に指定することができます
 
-キー           |種類       |例              |説明
----------------|-----------|----------------|-----
-types          |array      |["GR", "BS"]    |放送波のタイプ。"GR", "BS", "CS", "EX"の中から指定する
-categories     |array      |["anime"]       |カテゴリー(=ジャンル)。[[Misc/List_of_Categories]]
-channels       |array      |["20", "BS_211"]|チャンネル。チャンネルキーまたはチャンネルIDで指定する
-ignore_channels|array      |["26", "BS_101"]|無視するチャンネル。
+キー                |種類       |例                     |説明
+--------------------|-----------|-----------------------|-----
+types               |array      |["GR", "BS"]           |放送波のタイプ。"GR", "BS", "CS", "EX"の中から指定する
+categories          |array      |["anime"]              |カテゴリー(=ジャンル)。[[Misc/List_of_Categories]]
+channels            |array      |["20", "BS_211"]       |チャンネル。チャンネルキーまたはチャンネルIDで指定する
+ignore_channels     |array      |["26", "BS_101"]       |無視するチャンネル。
+reserve_flags       |array      |["新"]                 |フラグ。新、終、再など。一部の放送波では非対応
+ignore_flags        |array      |["再"]                 |無視するフラグ。
+hour                |object     |{"start":22,"end":4}   |時間帯指定。
+duration            |object     |{"min":600,"max":10801}|長さ指定。(秒数)
+reserve_titles      |array      |["アクセル", "俺の妹"] |タイトル。(部分一致)
+ignore_titles       |array      |["ＡＫＢ"]             |無視するタイトル。
+reserve_descriptions|array      |["視聴年齢制限"]       |説明文。(部分一致)
+ignore_descriptions |array      |["岩尾"]               |無視する説明文。
