@@ -133,10 +133,54 @@ type  |         |txtの場合はjpgまたはpngで指定する
 
 **URI:** `/recording/:programId/watch.format`
 
-**Formats:** txt, m3u8, xspf, m2ts, f4v, flv, webm
+**Formats**
+
+ * m3u8: HLSプレイリスト (Experimental)
+ * xspf: XSPFプレイリスト
+ * m2ts, f4v, flv, webm: トランスコード・ストリーミング再生
 
 **Methods:** GET
 
 **Parameters**
 
-todo
+* m3u8: HLSプレイリスト (Experimental)
+
+key     |default  |memo
+--------|---------|-----
+duration|10       |セグメントの長さ(秒)
+vcodec  |libx264  |ffmpegの引数
+acodec  |libfaac  |〃
+bitrate |1000k    |動画ビットレート
+ar      |44100    |音声サンプルレート
+ab      |96k      |音声ビットレート
+size    |1924x576 |映像サイズ
+rate    |24       |映像フレームレート
+prefix  |         |
+
+* xspf: XSPFプレイリスト
+
+key     |default  |memo
+--------|---------|-----
+format  |m2ts     |m2ts, f4v, flv, webmから指定
+prefix  |         |
+
+これに合わせて以下のパラメーターを指定できます。
+
+* m2ts, f4v, flv, webm: トランスコード・ストリーミング再生
+
+key     |default  |memo
+--------|---------|-----
+start   |live     |開始位置をliveまたは秒数で指定。
+duration|(無指定) |秒数を指定するとその長さだけ変換。
+vcodec  |(copy)   |ffmpegの引数
+acodec  |(copy)   |〃
+bitrate |1500k    |動画ビットレート
+ar      |44100    |音声サンプルレート
+ab      |128k     |音声ビットレート
+size    |(自動)   |映像サイズ(例:1280x720)
+rate    |(自動)   |映像フレームレート(例:24)
+
+注意: ffmpegが対応しているコーデックとフォーマットのみ利用できます
+
+ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
+ffmpegを使用しないパススルー再生が可能です
