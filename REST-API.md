@@ -184,3 +184,89 @@ rate    |(自動)   |映像フレームレート(例:24)
 
 ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
 ffmpegを使用しないパススルー再生が可能です
+
+### <a name="recorded"></a> /recorded
+
+録画済
+
+**URI:** `/recorded.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 録画済リスト
+ * PUT: 録画済リストをクリーンアップ
+
+### <a name="recorded-program"></a> /recorded/:programId
+
+録画済のプログラム情報
+
+**URI:** `/recorded/:programId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ
+ * DELETE: プログラムデータを削除
+
+### <a name="recorded-program-file"></a> /recorded/:programId/file
+
+録画済ファイル
+
+**URI:** `/recorded/:programId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: ファイルの情報
+ * DELETE: ファイルを削除
+
+### <a name="recorded-program-preview"></a> /recorded/:programId/preview
+
+プレビュー画像を生成します
+
+* `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
+* [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
+* スクランブルがかかっている場合は409エラーが返ります。
+* 録画中のファイルが消失している場合は410エラーが返ります。
+
+**URI:** `/recorded/:programId/preview.format`
+
+**Formats:** png, jpg, txt
+
+**Methods:** GET
+
+**Parameters**
+
+key   |default  |memo
+------|---------|-----
+pos   |7        |プレビュー位置(秒数)
+width |320      |横幅をピクセル単位で指定
+height|180      |縦幅
+size  |320x180  |横x縦をピクセル単位で指定 (優先)
+type  |         |txtの場合はjpgまたはpngで指定する
+
+### <a name="recorded-program-watch"></a> /recorded/:programId/watch
+
+ストリーミング再生
+
+* [wuiStreamer](Configuration) が有効になっていないと403エラーが返ります。
+* スクランブルがかかっている場合は409エラーが返ります。
+* 録画中のファイルが消失している場合は410エラーが返ります。
+
+**URI:** `/recorded/:programId/watch.format`
+
+**Formats**
+
+ * m3u8: HLSプレイリスト (Experimental)
+ * xspf: XSPFプレイリスト
+ * m2ts, f4v, flv, webm: トランスコード・ストリーミング再生
+
+**Methods:** GET
+
+**Parameters**
+
+[/recording/:programId/watch](#recording-program-watch) 参照
