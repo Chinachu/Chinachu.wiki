@@ -36,3 +36,21 @@ https?://host:port/api/
 ### <a name="authentication"></a> Authentication
 
 [wuiUsers](Configuration) が設定されている場合、何の変哲もないBASIC認証が有効になります。
+
+### <a name="errors"></a> Response Status Codes & Errors
+
+Chinachu REST API では以下のようなステータスコードを返すようになっています:
+
+ * **200 OK**: リクエストは成功し、正常に処理された。
+ * **202 ACCEPTED**: リクエストは受理された。処理は続行される。
+ * **400 BAD REQUEST**: 不正なリクエスト。
+ * **401 UNAUTHORIZED**: 認証が必要です。
+ * **403 FORBIDDEN**: リクエストの実行が拒否された。
+ * **404 NOT FOUND**: リクエストされたAPIまたはリソースは見つからなかった。
+ * **405 METHOD NOT ALLOWED**: 許可されていないメソッドでリクエストした。
+ * **409 CONFLICT**: リクエストに関して何らかの衝突が発生した。
+ * **410 GONE**: あるはずのリソースが、行方不明になった。録画実行中に出力ファイルが消失した場合などに発生。
+ * **415 UNSUPPORTED MEDIA TYPE**: 指定されたレスポンスフォーマットが有効でない場合に発生。
+ * **500 INTERNAL SERVER ERROR**: 内部エラーが発生した。バグと思われる場合は報告してください。
+ * **501 NOT IMPLEMENTED**: 実装または有効になっていないリソースまたは機能をリクエストした。
+ * **503 SERVICE UNAVAILABLE**: 過負荷状態またはメンテナンス状態であるためリクエストが続行できなかった。
