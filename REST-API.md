@@ -63,16 +63,20 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 ### <a name="scheduler"></a> /scheduler
 
+Scheduler
+
 **URI:** `/scheduler.format`
 
 **Formats:** json
 
 **Methods**
 
- * GET: スケジューラーの実行結果
- * PUT: スケジューラーを実行
+ * GET: Schedulerの実行結果
+ * PUT: Schedulerを実行
 
 ### <a name="recording"></a> /recording
+
+録画中
 
 **URI:** `/recording.format`
 
@@ -83,6 +87,8 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * GET: 録画中リスト
 
 ### <a name="recording-program"></a> /recording/:programId
+
+録画中のプログラム情報
 
 **URI:** `/recording/:programId.format`
 
