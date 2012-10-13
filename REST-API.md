@@ -10,6 +10,9 @@ Chinachu WUI REST API Document
   * **Resources**
       * [/scheduler](#scheduler)
       * [/recording](#recording)
+      * [/recording/:programId](#recording-program)
+      * [/recording/:programId/preview](#recording-program-preview)
+      * [/recording/:programId/watch](#recording-program-watch)
       * [/recorded](#recorded)
 
 ## Requests & Responses
@@ -60,16 +63,74 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 ### <a name="scheduler"></a> /scheduler
 
-**Methods**
-
- * GET: スケジューラーの実行結果を取得
- * PUT: スケジューラーを実行
+**URI:** `/scheduler.format`
 
 **Formats:** json
 
-**URI:** `/scheduler.format`
+**Methods**
+
+ * GET: スケジューラーの実行結果
+ * PUT: スケジューラーを実行
+
+### <a name="recording"></a> /recording
+
+**URI:** `/recording.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 録画中リスト
+
+### <a name="recording-program"></a> /recording/:programId
+
+**URI:** `/recording/:programId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ
+ * DELETE: 録画中止
+
+### <a name="recording-program-preview"></a> /recording/:programId/preview
+
+プレビュー画像を生成します
+
+* `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
+* [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
+* スクランブルがかかっている場合は409エラーが返ります。
+* 録画中のファイルが消失している場合は410エラーが返ります。
+
+**URI:** `/recording/:programId/preview.format`
+
+**Formats:** png, jpg, txt
+
+**Methods:** GET
 
 **Parameters**
 
-None
+key   |default  |memo
+------|---------|-----
+width |320      |横幅をピクセル単位で指定
+height|180      |縦幅
+size  |320x180  |横x縦をピクセル単位で指定 (優先)
+type  |         |txtの場合はjpgまたはpngで指定する
 
+### <a name="recording-program-watch"></a> /recording/:programId/watch
+
+ストリーミング再生
+
+* [wuiStreamer](Configuration) が有効になっていないと403エラーが返ります。
+* スクランブルがかかっている場合は409エラーが返ります。
+* 録画中のファイルが消失している場合は410エラーが返ります。
+
+**URI:** `/recording/:programId/watch.format`
+
+**Formats:** txt, m3u8, xspf, m2ts, f4v, flv, webm
+
+**Methods:** GET
+
+**Parameters**
+
+todo
