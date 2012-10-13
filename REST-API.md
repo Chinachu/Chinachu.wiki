@@ -157,7 +157,7 @@ acodec  |libfaac  |〃
 bitrate |1000k    |動画ビットレート
 ar      |44100    |音声サンプルレート
 ab      |96k      |音声ビットレート
-size    |1924x576 |映像サイズ
+size    |1024x576 |映像サイズ
 rate    |24       |映像フレームレート
 prefix  |         |
 
