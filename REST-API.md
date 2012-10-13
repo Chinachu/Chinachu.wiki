@@ -14,6 +14,10 @@ Chinachu WUI REST API Document
       * [/recording/:programId/preview](#recording-program-preview)
       * [/recording/:programId/watch](#recording-program-watch)
       * [/recorded](#recorded)
+      * [/recorded/:programId](#recorded-program)
+      * [/recorded/:programId/file](#recorded-program-file)
+      * [/recorded/:programId/preview](#recorded-program-preview)
+      * [/recorded/:programId/watch](#recorded-program-watch)
 
 ## Requests & Responses
 
