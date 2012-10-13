@@ -8,8 +8,9 @@ Chinachu WUI REST API Document
       * [Authentication](#authentication)
       * [Response Status Codes & Errors](#errors)
   * **Resources**
-      * [Records](#records)
-      * [Surveys](#surveys)
+      * [/scheduler](#scheduler)
+      * [/recording](#recording)
+      * [/recorded](#recorded)
 
 ## Requests & Responses
 
@@ -35,7 +36,7 @@ https?://host:port/api/
 
 ### <a name="authentication"></a> Authentication
 
-[wuiUsers](Configuration) が設定されている場合、何の変哲もないBASIC認証が有効になります。
+[wuiUsers](Configuration) が設定されている場合、[何の変哲もないBASIC認証](http://tools.ietf.org/html/rfc2617)が有効になります。
 
 ### <a name="errors"></a> Response Status Codes & Errors
 
@@ -54,3 +55,21 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * **500 INTERNAL SERVER ERROR**: 内部エラーが発生した。バグと思われる場合は報告してください。
  * **501 NOT IMPLEMENTED**: 実装または有効になっていないリソースまたは機能をリクエストした。
  * **503 SERVICE UNAVAILABLE**: 過負荷状態またはメンテナンス状態であるためリクエストが続行できなかった。
+
+## Resources
+
+### <a name="scheduler"></a> /scheduler
+
+**Methods**
+
+ * GET: スケジューラーの実行結果を取得
+ * PUT: スケジューラーを実行
+
+**Formats:** json
+
+**URI:** `/scheduler.format`
+
+**Parameters**
+
+None
+
