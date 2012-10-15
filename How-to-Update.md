@@ -1,0 +1,28 @@
+### Quick Update
+
+gitから更新
+```
+git pull
+```
+
+Chinachuのアップデート内容にはNodeや関連モジュールのバージョン更新も含まれています。
+以下のコマンドで再インストールを行うことを推奨します。(設定やログ等には影響しません)
+```
+./chinachu installer
+```
+
+LSB Init Scriptの再設定は大抵の場合不要です。サービスの起動・再起動・停止に問題がある場合は
+以下のコマンドで再構成してください。
+```
+./chinachu service operator initscript > /tmp/chinachu-operator
+./chinachu service wui initscript > /tmp/chinachu-wui
+sudo chown root:root /tmp/chinachu-operator /tmp/chinachu-wui
+sudo chmod +x /tmp/chinachu-operator /tmp/chinachu-wui
+sudo mv /tmp/chinachu-operator /tmp/chinachu-wui /etc/init.d/
+```
+
+最後に、サービスを再起動して正常に動作するか確認してください。
+```
+sudo service chinachu-operator restart
+sudo service chinachu-wui restart
+```
