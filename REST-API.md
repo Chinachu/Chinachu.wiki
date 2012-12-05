@@ -219,7 +219,7 @@ ffmpegを使用しないパススルー再生が可能です
 
 録画済ファイル
 
-**URI:** `/recorded/:programId.format`
+**URI:** `/recorded/:programId/file.format`
 
 **Formats:** json
 
