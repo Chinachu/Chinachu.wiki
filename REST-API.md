@@ -65,7 +65,7 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 ## Resources
 
-### <a name="scheduler"></a> /scheduler
+### <a name="scheduler"></a> <font color="#c24186">/scheduler</font>
 
 Scheduler
 
@@ -78,7 +78,7 @@ Scheduler
  * GET: Schedulerの実行結果
  * PUT: Schedulerを実行
 
-### <a name="recording"></a> /recording
+### <a name="recording"></a> <font color="#c24186">/recording</font>
 
 録画中
 
@@ -90,7 +90,7 @@ Scheduler
 
  * GET: 録画中リスト
 
-### <a name="recording-program"></a> /recording/:programId
+### <a name="recording-program"></a> <font color="#c24186">/recording/:programId</font>
 
 録画中のプログラム情報
 
@@ -103,7 +103,7 @@ Scheduler
  * GET: プログラムデータ
  * DELETE: 録画中止
 
-### <a name="recording-program-preview"></a> /recording/:programId/preview
+### <a name="recording-program-preview"></a> <font color="#c24186">/recording/:programId/preview</font>
 
 プレビュー画像を生成します
 
@@ -127,7 +127,7 @@ height|180      |縦幅
 size  |320x180  |横x縦をピクセル単位で指定 (優先)
 type  |         |txtの場合はjpgまたはpngで指定する
 
-### <a name="recording-program-watch"></a> /recording/:programId/watch
+### <a name="recording-program-watch"></a> <font color="#c24186">/recording/:programId/watch</font>
 
 ストリーミング再生
 
@@ -189,7 +189,7 @@ rate    |(自動)   |映像フレームレート(例:24)
 ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
 ffmpegを使用しないパススルー再生が可能です
 
-### <a name="recorded"></a> /recorded
+### <a name="recorded"></a> <font color="#c24186">/recorded</font>
 
 録画済
 
@@ -202,7 +202,7 @@ ffmpegを使用しないパススルー再生が可能です
  * GET: 録画済リスト
  * PUT: 録画済リストをクリーンアップ
 
-### <a name="recorded-program"></a> /recorded/:programId
+### <a name="recorded-program"></a> <font color="#c24186">/recorded/:programId</font>
 
 録画済のプログラム情報
 
@@ -215,7 +215,7 @@ ffmpegを使用しないパススルー再生が可能です
  * GET: プログラムデータ
  * DELETE: プログラムデータを削除
 
-### <a name="recorded-program-file"></a> /recorded/:programId/file
+### <a name="recorded-program-file"></a> <font color="#c24186">/recorded/:programId/file</font>
 
 録画済ファイル
 
@@ -228,7 +228,7 @@ ffmpegを使用しないパススルー再生が可能です
  * GET: ファイルの情報
  * DELETE: ファイルを削除
 
-### <a name="recorded-program-preview"></a> /recorded/:programId/preview
+### <a name="recorded-program-preview"></a> <font color="#c24186">/recorded/:programId/preview</font>
 
 プレビュー画像を生成します
 
@@ -253,7 +253,7 @@ height|180      |縦幅
 size  |320x180  |横x縦をピクセル単位で指定 (優先)
 type  |         |txtの場合はjpgまたはpngで指定する
 
-### <a name="recorded-program-watch"></a> /recorded/:programId/watch
+### <a name="recorded-program-watch"></a> <font color="#c24186">/recorded/:programId/watch</font>
 
 ストリーミング再生
 
