@@ -163,7 +163,7 @@ Schedule (番組表)
 
 ### <a name="reserves-program"></a> <font color="#c24186">/reserves/:programId</font>
 
-予約済
+予約済のプログラム情報
 
 **URI:** `/reserves/:programId.format`
 
