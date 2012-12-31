@@ -9,6 +9,13 @@ Chinachu WUI REST API Document
       * [Response Status Codes & Errors](#errors)
   * **Resources**
       * [/scheduler](#scheduler)
+      * [/program/:programId](#program)
+      * [/schedule](#schedule)
+      * [/schedule/programs](#schedule-programs)
+      * [/schedule/:channelId](#schedule-channel)
+      * [/schedule/:channelId/programs](#schedule-channel-programs)
+      * [/reserves](#reserves)
+      * [/reserves/:programId](#reserves-program)
       * [/recording](#recording)
       * [/recording/:programId](#recording-program)
       * [/recording/:programId/preview](#recording-program-preview)
@@ -77,6 +84,95 @@ Scheduler
 
  * GET: Schedulerの実行結果
  * PUT: Schedulerを実行
+
+### <a name="program"></a> <font color="#c24186">/program/:programId</font>
+
+Program
+
+* プログラムが見つからなかった場合は404エラーが返ります。
+* 既に予約されていた場合は409エラーが返ります。 (PUT)
+
+**URI:** `/program/:programId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ
+ * PUT: 手動予約
+
+### <a name="schedule"></a> <font color="#c24186">/schedule</font>
+
+Schedule (番組表)
+
+**URI:** `/schedule.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 番組表 (チャンネル配列)
+
+### <a name="schedule-programs"></a> <font color="#c24186">/schedule/programs</font>
+
+全プログラムデータ
+
+**URI:** `/schedule/programs.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
+### <a name="schedule-channel"></a> <font color="#c24186">/schedule/:channelId</font>
+
+チャンネル別番組表
+
+**URI:** `/schedule/:channelId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 番組表 (指定チャンネル)
+
+### <a name="schedule-channel-programs"></a> <font color="#c24186">/schedule/:channelId/programs</font>
+
+チャンネルの全プログラムデータ
+
+**URI:** `/schedule/:channelId/programs.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
+### <a name="reserves"></a> <font color="#c24186">/reserves</font>
+
+予約済
+
+**URI:** `/reserves.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 予約済リスト
+
+### <a name="reserves-program"></a> <font color="#c24186">/reserves/:programId</font>
+
+予約済
+
+**URI:** `/reserves/:programId.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ
+ * DELETE: 手動予約解除
 
 ### <a name="recording"></a> <font color="#c24186">/recording</font>
 
