@@ -9,6 +9,10 @@ Chinachu WUI REST API Document
       * [Response Status Codes & Errors](#errors)
   * **Resources**
       * [/scheduler](#scheduler)
+      * [/rules](#rules)
+      * [/rules/:ruleNum](#rules-rule)
+      * [/rules/:ruleNum/enable](#rules-rule-enable)
+      * [/rules/:ruleNum/disable](#rules-rule-disable)
       * [/program/:programId](#program)
       * [/schedule](#schedule)
       * [/schedule/programs](#schedule-programs)
@@ -84,6 +88,62 @@ Scheduler
 
  * GET: Schedulerの実行結果
  * PUT: Schedulerを実行
+
+### <a name="rules"></a> <font color="#c24186">/rules</font>
+
+Rules
+
+* ルールの条件が空の場合は400エラーが返ります。 (POST)
+
+**URI:** `/rules.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: 自動予約ルール一覧
+ * POST: 新規ルール追加
+
+### <a name="rules-rule"></a> <font color="#c24186">/rules/:ruleNum</font>
+
+自動予約ルール
+
+* ルールが見つからなかった場合は404エラーが返ります。
+* ルールの条件が空の場合は400エラーが返ります。 (PUT)
+
+**URI:** `/rules/:ruleNum.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: ルールデータ
+ * PUT: ルール編集
+ * DELETE: ルール削除
+
+### <a name="rules-rule-enable"></a> <font color="#c24186">/rules/:ruleNum/enable</font>
+
+自動予約ルールの有効化
+
+**URI:** `/rules/:ruleNum/enable.format`
+
+**Formats:** json
+
+**Methods**
+
+ * PUT: ルールの有効化
+
+### <a name="rules-rule-disable"></a> <font color="#c24186">/rules/:ruleNum/disable</font>
+
+自動予約ルールの無効化
+
+**URI:** `/rules/:ruleNum/disable.format`
+
+**Formats:** json
+
+**Methods**
+
+ * PUT: ルールの無効化
 
 ### <a name="program"></a> <font color="#c24186">/program/:programId</font>
 
