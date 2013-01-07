@@ -9,6 +9,7 @@ Chinachu WUI REST API Document
       * [Response Status Codes & Errors](#errors)
   * **Resources**
       * [/scheduler](#scheduler)
+      * [/scheduler/force](#scheduler-force)
       * [/rules](#rules)
       * [/rules/:ruleNum](#rules-rule)
       * [/rules/:ruleNum/enable](#rules-rule-enable)
@@ -82,12 +83,24 @@ Scheduler
 
 **URI:** `/scheduler.format`
 
-**Formats:** json
+**Formats:** json, txt
 
 **Methods**
 
  * GET: Schedulerの実行結果
  * PUT: Schedulerを実行
+
+### <a name="scheduler-force"></a> <font color="#c24186">/scheduler/force</font>
+
+Scheduler
+
+**URI:** `/scheduler/force.format`
+
+**Formats:** json
+
+**Methods**
+
+ * PUT: Schedulerを実行 (EPGデータ再取得)
 
 ### <a name="rules"></a> <font color="#c24186">/rules</font>
 
