@@ -100,5 +100,5 @@ EPGデータ取得中や録画実行中にサービスが異常終了したり�
 
 IRCBot。
 ```bash
-./chinachu ircbot -host hostname -ch #rec
+./chinachu ircbot -host hostname -ch "#rec"
 ```
