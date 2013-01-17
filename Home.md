@@ -3,3 +3,4 @@
 * [[How to Update]]
 * [[REST API]]
 * [[CLI]]
+* [[DLNA]]
