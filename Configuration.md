@@ -18,8 +18,6 @@ wuiPreviewer   |boolean    |(false)     |no    |WUI/APIでのプレビュー機�
 wuiStreamer    |boolean    |(false)     |no    |WUI/APIでのストリーミング機能を許可する
 wuiFiler       |boolean    |(false)     |no    |WUI/APIでのファイル操作を許可する
 wuiConfigurator|boolean    |(false)     |no    |WUI/APIでの設定変更を許可する
-nodejsPath     |string     |            |yes   |通常は**./.nave/node**で固定
-epgdumpPath    |string     |            |yes   |通常は**./.epgdump/epgdump**で固定
 recordedFormat |string     |            |yes   |[[Configuration/recordedFormat]]
 tuners         |array      |            |yes   |[[Configuration/tuners]]
 channels       |array      |            |yes   |[[Configuration/channels]]
@@ -28,8 +26,8 @@ operTweeterAuth|object     |            |no    |[[Configuration/operTweeter]]
 operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
 operSchedulerProcessTime|number|1800000(30分)|no|Scheduler(EPG再取得)にかかる見込み時間(ミリ秒)
 operSchedulerIntervalTime|number|7200000(2時間)|no|Scheduler(EPG再取得)を実行する間隔(ミリ秒)
-operSchedulerSleepStartHour|number|1(1時から)|no|Scheduler(EPG再取得)おやすみ開始時間(時)
-operSchedulerSleepEndHour|number|5(5時まで) |no|Scheduler(EPG再取得)おやすみ終了時間(時)
+operSchedulerSleepStartHour|number|1(1時から)|no|Scheduler(EPG再取得)休止開始時間(時)
+operSchedulerSleepEndHour|number|5(5時まで) |no|Scheduler(EPG再取得)休止終了時間(時)
 operRecPrepTime|number     |60000(1分)  |no    |録画開始の待機時間(ミリ秒)
 operRecOffsetStart|number  |5000(5秒)   |no    |録画開始の余裕時間(ミリ秒)
 operRecOffsetEnd|number    |-8000(-8秒) |no    |録画終了の余裕時間(ミリ秒)
