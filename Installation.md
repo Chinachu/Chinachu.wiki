@@ -2,7 +2,7 @@
 
 必要なパッケージ等
 ```
-sudo apt-get install build-essential curl git-core libssl-dev
+sudo apt-get install build-essential curl git-core libssl-dev yasm
 sudo apt-get install ffmpeg
 ```
 
