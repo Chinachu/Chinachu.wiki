@@ -1,6 +1,6 @@
 ### Quick Update
 
-gitから更新
+gitから更新するか、手動で上書きしてください。
 ```
 git pull
 ```
@@ -21,7 +21,7 @@ sudo chmod +x /tmp/chinachu-operator /tmp/chinachu-wui
 sudo mv /tmp/chinachu-operator /tmp/chinachu-wui /etc/init.d/
 ```
 
-最後に、サービスを再起動して正常に動作するか確認してください。
+必ず最後に、サービスを再起動して正常に動作するか確認してください。
 ```
 sudo service chinachu-operator restart
 sudo service chinachu-wui restart
