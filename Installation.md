@@ -2,8 +2,7 @@
 
 必要なパッケージ等
 ```
-sudo apt-get install build-essential curl git-core libssl-dev yasm
-sudo apt-get install ffmpeg
+sudo apt-get install build-essential curl git-core libssl-dev yasm libtool
 ```
 
 実行ユーザーを作る (任意)
