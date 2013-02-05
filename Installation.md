@@ -2,7 +2,7 @@
 
 必要なパッケージ等
 ```
-sudo apt-get install build-essential curl git-core libssl-dev yasm libtool
+sudo apt-get install build-essential curl git-core libssl-dev yasm libtool autoconf
 ```
 
 実行ユーザーを作る (任意)
