@@ -17,8 +17,10 @@ Chinachu WUI REST API Document
       * [/program/:programId](#program)
       * [/schedule](#schedule)
       * [/schedule/programs](#schedule-programs)
+      * [/schedule/broadcasting](#schedule-broadcasting)
       * [/schedule/:channelId](#schedule-channel)
       * [/schedule/:channelId/programs](#schedule-channel-programs)
+      * [/schedule/:channelId/broadcasting](#schedule-channel-broadcasting)
       * [/reserves](#reserves)
       * [/reserves/:programId](#reserves-program)
       * [/recording](#recording)
@@ -198,6 +200,18 @@ Schedule (番組表)
 
  * GET: プログラムデータ配列
 
+### <a name="schedule-broadcasting"></a> <font color="#c24186">/schedule/broadcasting</font>
+
+全放送中プログラムデータ
+
+**URI:** `/schedule/broadcasting.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
 ### <a name="schedule-channel"></a> <font color="#c24186">/schedule/:channelId</font>
 
 チャンネル別番組表
@@ -215,6 +229,18 @@ Schedule (番組表)
 チャンネルの全プログラムデータ
 
 **URI:** `/schedule/:channelId/programs.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
+### <a name="schedule-channel-broadcasting"></a> <font color="#c24186">/schedule/:channelId/broadcasting</font>
+
+チャンネルの全放送中プログラムデータ
+
+**URI:** `/schedule/:channelId/broadcasting.format`
 
 **Formats:** json
 
