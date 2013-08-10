@@ -1,5 +1,11 @@
 ### Quick Update
 
+```
+./chinachu updater
+```
+
+### Manual Update
+
 gitから更新するか、手動で上書きしてください。
 ```
 git pull
