@@ -1,24 +1,51 @@
 ### Quick Installation (Debian Squeeze)
 
-必要なパッケージ等
+#### 必要なパッケージ等
 ```
 sudo apt-get install build-essential curl git-core libssl-dev yasm libtool autoconf libboost-all-dev
 ```
 
-実行ユーザーを作る (任意)
+#### 実行ユーザーを作る (任意)
+* いつも使っているユーザーがあれば、そちらでかまいません。rootでは動作させないでください。
 ```
 sudo adduser chinachu
 sudo -i -u chinachu
 ```
 
-gitからクローン・インストール
+#### Gitリポジトリからクローン・インストール
 ```
 git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
 cd ~/chinachu/
 ./chinachu installer
+# Auto を選択
 ```
 
-システムへのLSB Init Script設定
+設定
+```
+cp config.sample.json config.json
+vim config.json
+# wuiOpenServerをtrueにするとLAN向けの無認証サーバーが立ち上がります (デフォルトポート:20772)
+# tuners の配列を確認。設定例としてPT3以外のチューナー設定も入っているので要注意
+# channels の配列を確認
+# ケツカンマの消し忘れに注意
+```
+詳しくは [[Configuration]] を参照
+
+空のルール設定ファイルを作成
+```
+echo [] > rules.json
+```
+
+#### 動作チェック
+```
+./chinachu service wui execute
+# 問題なく起動できたらCtrl+\で終了
+
+./chinachu update -f
+# EPG取得テスト
+```
+
+#### システムへのLSB Init Script設定
 ```
 ./chinachu service operator initscript > /tmp/chinachu-operator
 ./chinachu service wui initscript > /tmp/chinachu-wui
@@ -32,12 +59,11 @@ sudo insserv chinachu-operator
 sudo insserv chinachu-wui
 ```
 
-サービスを開始
+#### サービスを開始
 ```
 sudo service chinachu-operator start
 sudo service chinachu-wui start
 ```
-注意: chinachu-operatorは[[Configuration]]を完了させてから起動してください
 
 ***
-[[Configuration]] へ進む
+ブラウザーからWUIにアクセスし、設定を変更できます。
