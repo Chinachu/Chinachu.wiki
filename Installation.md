@@ -65,5 +65,8 @@ sudo service chinachu-operator start
 sudo service chinachu-wui start
 ```
 
+#### ヒント
+いちいち`cd ~/chinachu/`するのがだるい場合、chinachuをエイリアスにすることが出来ます。この場合でもCLIは正しいパスを解決し、問題なく動作します。`$HOME/bin/chinachu`にシンボリックリンクを張る方法も有効です。
+
 ***
 ブラウザーからWUIにアクセスし、設定を変更できます。
