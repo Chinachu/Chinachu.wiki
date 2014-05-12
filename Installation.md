@@ -1,4 +1,4 @@
-### Quick Installation (Debian Squeeze, Debian Wheezy (sysvinit))
+### Debian Squeeze, Debian Wheezy (sysvinit)
 
 #### 必要なパッケージ等
 ```
