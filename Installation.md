@@ -20,7 +20,7 @@ cd ~/chinachu/
 # Auto を選択
 ```
 
-設定
+#### 設定
 ```
 cp config.sample.json config.json
 vim config.json
@@ -31,7 +31,7 @@ vim config.json
 ```
 詳しくは [[Configuration]] を参照
 
-空のルール設定ファイルを作成
+#### 空のルール設定ファイルを作成
 ```
 echo [] > rules.json
 ```
