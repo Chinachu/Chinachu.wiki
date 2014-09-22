@@ -9,6 +9,7 @@
 * `rules.json`のサンプルルールを残したままOperatorを起動すると、アニメジャンルの録画が大量に開始されます。`[]`と設定するとルールを空にできます。ルールはWUIかCLIから追加できます。
 * **ケツカンマはエラーになります**。設定ファイルは**正しいJSONフォーマット**にしてください。
 * JSONフォーマットのチェックはこちら http://jsonlint.com/
+* **PT2などの頻繁な制御に耐えられないデバイスはデフォルト設定のままでは正常に録画できません。** `operRecCmdSpan` プロパティ等を調節してください。
 
 ### config.json
 プロパティ      |種類       |デフォルト値|必須  |説明
@@ -37,6 +38,7 @@ operSchedulerSleepEndHour|number|5(5時まで) |no|Scheduler(EPG再取得)休止
 operRecPrepTime|number     |60000(1分)  |no    |録画開始の待機時間(ミリ秒)
 operRecOffsetStart|number  |5000(5秒)   |no    |録画開始の余裕時間(ミリ秒)
 operRecOffsetEnd|number    |-8000(-8秒) |no    |録画終了の余裕時間(ミリ秒)
+operRecCmdSpan|number      |0           |no    |チューナーへの録画コマンドを実行する間隔をあける(ミリ秒)
 
 ### rules.json
 配列として次のプロパティのあるオブジェクトを無制限に指定することができます
