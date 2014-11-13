@@ -14,3 +14,9 @@ The following computer architectures are supported in this release:
 
 * amd64
 * i386
+
+
+### Deprecated / Removed
+
+#### CLI
+* removed commands: `installer`, `updater`, `unlock`, `ircbot`, `test`
