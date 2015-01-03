@@ -7,7 +7,6 @@ Usushio is **4th release** of Chinachu. This will releasing **early 2015 - mid 2
 
 * providing **pre-built binaries** with **[cvm](https://cvm.chinachu.moe/)** (Chinachu Version Manager)
 
-
 ### Pre-built Binaries
 
 The following computer architectures are supported in this release:
@@ -15,8 +14,33 @@ The following computer architectures are supported in this release:
 * amd64
 * i386
 
+### What's New?
+* **Mirakurun** Service
+  * tuner pooler / manager / server
+  * tuner failover
+  * tuner grouping
+  * TCP / UNIX domain socket MPEG-2 TS packet streaming
+* Operator Service
+  * continuous EPG updater
+  * transcoder
+  * network tuner access
+  * internet radio recorder *(TBD)*
+* Server Service
+  * REST API v2
+  * DLNA (UPnP AV)
+  * plugin system *(TBD)*
+  * access control *(TBD)*
+* WUI Client
+  * TV view
+  * frame cutter
+  * channel scan
+* Extra
+  * Munin plugins
 
 ### Deprecated / Removed
 
 #### CLI
 * removed commands: `installer`, `updater`, `unlock`, `ircbot`, `test`
+
+#### Scheduler
+* removed.
