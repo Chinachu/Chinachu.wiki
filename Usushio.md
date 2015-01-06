@@ -6,6 +6,7 @@ Usushio is **4th release** of Chinachu. This will releasing **early 2015 - mid 2
 ### Topics
 
 * providing **pre-built binaries** with **[cvm](https://cvm.chinachu.moe/)** (Chinachu Version Manager)
+* connects to **[cc](https://cc.chinachu.moe/)** (Chinachu Cloud)
 
 ### Pre-built Binaries
 
