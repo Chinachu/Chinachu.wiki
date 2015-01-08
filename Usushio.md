@@ -28,6 +28,7 @@ The following computer architectures are supported in this release:
   * internet radio recorder *(TBD)*
 * Server Service
   * REST API v2
+    * System API *(TBD)*
   * DLNA (UPnP AV)
   * plugin system *(TBD)*
   * access control *(TBD)*
