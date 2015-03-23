@@ -18,7 +18,7 @@
 #### $2
 * program data (JSON)
 
-### Sample
+### Example
 
 #### 録画終了後にエンコードする
 ```sh
