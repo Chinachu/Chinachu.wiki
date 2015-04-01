@@ -1,18 +1,25 @@
 ### Debian Squeeze, Debian Wheezy (sysvinit)
 
-#### 必要なパッケージ等
+#### 必要なパッケージ
 ```
 sudo apt-get install build-essential curl git-core libssl-dev yasm libtool autoconf libboost-all-dev
 ```
 
-#### 実行ユーザーを作る (任意)
+### CentOS 7
+
+#### 必要なパッケージ
+```
+sudo yum install wget curl yasm
+```
+
+### 実行ユーザーを作る (任意)
 * いつも使っているユーザーがあれば、そちらでかまいません。rootでは動作させないでください。
 ```
 sudo adduser chinachu
 sudo -i -u chinachu
 ```
 
-#### Gitリポジトリからクローン・インストール
+### Gitリポジトリからクローン・インストール
 ```
 git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
 cd ~/chinachu/
