@@ -24,11 +24,11 @@
 ```sh
 #!/bin/sh
 
-# Chinachu が持っている avconv を使うことができます。
+# Chinachu が持っている ffmpeg を使うことができます。
 # サポートされている動画形式を調べるには:
-# ./chinachu test avconv -formats
-# ./chinachu test avconv -encoders
-avconv -y -i "$1" \
+# ./chinachu test ffmpeg -formats
+# ./chinachu test ffmpeg -encoders
+ffmpeg -y -i "$1" \
        -preset:v ultrafast -b:v 2M \
        -profile:a aac_he -b:a 96k -afterburner 1 \
        "$1.mp4" > "$1.txt" 2>&1
