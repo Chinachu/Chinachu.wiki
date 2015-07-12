@@ -22,11 +22,13 @@ recordedCommand|string     |            |no     |[[Configuration/recordedCommand
 tuners         |array      |            |**yes**|[[Configuration/tuners]]
 channels       |array      |            |**yes**|[[Configuration/channels]]
 wuiUsers       |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]]
+wuiAllowCountries|array    |[]          |no    |['JP']等と設定することで接続元IPの国を制限する
 wuiHost        |string,null|"::"        |no    |WUI/APIを動作させるホスト名
 wuiTlsKeyPath  |string,null|(null)      |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス
 wuiTlsCertPath |string,null|(null)      |no    |WUI/APIに設定するTLS証明書への相対またはフルパス
 wuiOpenServer  |boolean    |(false)     |no    |LAN用の無認証サーバーを使う
 wuiOpenPort    |number     |20772       |no    |無認証サーバーのポート
+wuiXFF         |boolean    |(false)     |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする
 wuiPreviewer   |boolean    |(false)     |no    |WUI/APIでのプレビュー機能を許可する
 wuiStreamer    |boolean    |(false)     |no    |WUI/APIでのストリーミング機能を許可する
 wuiFiler       |boolean    |(false)     |no    |WUI/APIでのファイル操作を許可する
