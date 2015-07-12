@@ -22,7 +22,7 @@ recordedCommand|string     |            |no     |[[Configuration/recordedCommand
 tuners         |array      |            |**yes**|[[Configuration/tuners]]
 channels       |array      |            |**yes**|[[Configuration/channels]]
 wuiUsers       |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]]
-wuiAllowCountries|array    |[]          |no    |['JP']等と設定することで接続元IPの国を制限する
+wuiAllowCountries|array    |[]          |no    |["JP"]等と設定することで接続元IPの国を制限する
 wuiHost        |string,null|"::"        |no    |WUI/APIを動作させるホスト名
 wuiTlsKeyPath  |string,null|(null)      |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス
 wuiTlsCertPath |string,null|(null)      |no    |WUI/APIに設定するTLS証明書への相対またはフルパス
