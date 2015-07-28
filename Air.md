@@ -29,10 +29,12 @@ Air is **4th release** of Chinachu. This will releasing **early 2015 - mid 2015*
   * REST API v2
   * DLNA (UPnP AV) *(TBD)*
   * plugin system *(TBD)*
-  * CC Connection
+  * CC connection
+  * internet access protection
 * Web UI Client
   * TV view
   * frame cutter
+  * multi-lingual support
 
 ### Deprecated / Removed
 
