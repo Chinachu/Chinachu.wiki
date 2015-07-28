@@ -5,49 +5,44 @@ Air is **4th release** of Chinachu. This will releasing **early 2015 - mid 2015*
 
 ### Topics
 
-* providing **pre-built binaries**
-* **[cc](https://cc.chinachu.moe/)** (Chinachu Cloud) integration.
+* providing **pre-built binaries** on [npm](https://www.npmjs.com/package/chinachu).
+* **[Chinachu Cloud](https://cc.chinachu.moe/)** (CC) integration.
 
 ![](https://yabumi.cc/14971e96771cbbbb08a85070.png)
 
-### Pre-built Binaries
-
-The following computer architectures are supported in this release:
-
-* amd64
-* <del>i386</del>
-
 ### What's New?
-* **Mirakurun** Service
+* **Mirakurun** Service (It has split from Chinachu)
   * tuner pooler / manager / server
   * tuner failover
   * tuner grouping
-  * TCP / UNIX domain socket MPEG-2 TS packet streaming
+  * channel scanner
+  * TCP / UNIX domain socket supported
 * Operator Service
   * continuous EPG updater
-  * transcoder
+  * recording transcoder
   * network tuner access
-  * internet radio recorder *(TBD)*
+  * multi storage
+  * queue system
+    * encoding
+    * cutting
 * Server Service
   * REST API v2
-    * System API *(TBD)*
-  * DLNA (UPnP AV)
+  * DLNA (UPnP AV) *(TBD)*
   * plugin system *(TBD)*
-  * access control *(TBD)*
-* WUI Client
+  * CC Connection
+* Web UI Client
   * TV view
   * frame cutter
-  * channel scan
-* Extra
-  * Munin plugins
 
 ### Deprecated / Removed
 
-#### CLI
-* removed commands: `installer`, `updater`, `unlock`, `ircbot`
+#### WUI (Server)
+* Removed all authentication feature.
+* Removed TLS server feature.
+* Removed IPv6 support.
 
 #### Scheduler
-* removed.
+* Removed.
 
 ### How to Update
 
@@ -64,10 +59,4 @@ exit
 
 #### Install the Chinachu Air
 
-##### A) using npm
-
-##### B) using Git for Advanced / Developers
-
-#### Migration to Usushio from Beta
-
-#### Install the Chinachu Usushio Services
+Read a README.
