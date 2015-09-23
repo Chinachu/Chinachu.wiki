@@ -1,7 +1,7 @@
 Chinachu “Air” Release Information
 --------------------------------------
 
-Air is **4th release** of Chinachu. This will releasing **early 2015 - mid 2015**. it was called “Usushio”.
+Air is **4th release** of Chinachu. Maybe This will releasing **late 2015**. it was called “Usushio”. Completely New.
 
 ### Topics
 
