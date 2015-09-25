@@ -29,6 +29,6 @@
 ```sh
 #!/bin/sh
 
-recpt1 --b25 --strip $@ - - | ffmpeg -y -i pipe:0 -b:v 2M -c:a copy -f mpegts pipe:1
+recpt1 --b25 --strip $@ - - | ffmpeg -v 0 -re -y -i pipe:0 -b:v 2M -c:a copy -f mpegts pipe:1
 ```
 とすると、トランスコーダーとなります。
