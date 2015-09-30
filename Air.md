@@ -9,6 +9,8 @@ Air is **4th release** of Chinachu. Maybe This will releasing **late 2015**. it 
 * **[Chinachu Cloud](https://cc.chinachu.moe/)** (CC) integration.
 
 ![](https://yabumi.cc/14971e96771cbbbb08a85070.png)
+![](https://yabumi.cc/15007b8ff6b872a2faaed8e8.png)
+![](https://yabumi.cc/150172da2a1b8d8a21dc99f4.png)
 
 ### What's New?
 * **Mirakurun** Service (It has split from Chinachu)
@@ -30,6 +32,7 @@ Air is **4th release** of Chinachu. Maybe This will releasing **late 2015**. it 
   * DLNA (UPnP AV) *(TBD)*
   * plugin system *(TBD)*
   * CC connection
+    * rule share / syncing
   * internet access protection
 * Web UI Client
   * TV view
