@@ -2,7 +2,7 @@
 
 #### 必要なパッケージ
 ```
-sudo apt-get install build-essential curl git-core libssl-dev yasm libtool autoconf libboost-all-dev
+sudo apt-get install build-essential curl git-core libssl-dev yasm libtool autoconf
 ```
 
 ### CentOS 7
