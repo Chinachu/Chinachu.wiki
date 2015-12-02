@@ -302,14 +302,14 @@ Schedule (番組表)
 
 プレビュー画像を生成します
 
-* `avconv`を利用します。3秒以内に画像が生成されない場合はkillされます。
+* `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
 * [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
 * スクランブルがかかっている場合は409エラーが返ります。
 * 録画中のファイルが消失している場合は410エラーが返ります。
 
 **URI:** `/recording/:programId/preview.format`
 
-**Formats:** png, jpg, txt
+**Formats:** png, jpg
 
 **Methods:** GET
 
@@ -320,7 +320,6 @@ key   |default  |memo
 width |320      |横幅をピクセル単位で指定
 height|180      |縦幅
 size  |320x180  |横x縦をピクセル単位で指定 (優先)
-type  |         |txtの場合はjpgまたはpngで指定する
 
 ### <a name="recording-program-watch"></a> <font color="#c24186">/recording/:programId/watch</font>
 
@@ -347,7 +346,7 @@ type  |         |txtの場合はjpgまたはpngで指定する
 key     |default   |memo
 --------|----------|-----
 t       |10        |セグメントの長さ(秒)
-c:v     |libx264   |avconvの引数
+c:v     |libx264   |ffmpegの引数
 c:a     |libfdk_aac|〃
 b:v     |1M        |動画ビットレート
 b:a     |96k       |音声ビットレート
@@ -377,10 +376,10 @@ b:a     |(無指定) |音声ビットレート
 s       |(無指定) |映像サイズ(例:1280x720)
 r       |(無指定) |映像フレームレート(例:24)
 
-注意: avconvが対応しているコーデックとフォーマットのみ利用できます
+注意: ffmpegが対応しているコーデックとフォーマットのみ利用できます
 
 ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
-avconvを使用しないパススルー再生が可能です
+ffmpegを使用しないパススルー再生が可能です
 
 ### <a name="recorded"></a> <font color="#c24186">/recorded</font>
 
@@ -425,14 +424,14 @@ avconvを使用しないパススルー再生が可能です
 
 プレビュー画像を生成します
 
-* `avconv`を利用します。3秒以内に画像が生成されない場合はkillされます。
+* `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
 * [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
 * スクランブルがかかっている場合は409エラーが返ります。
 * 録画中のファイルが消失している場合は410エラーが返ります。
 
 **URI:** `/recorded/:programId/preview.format`
 
-**Formats:** png, jpg, txt
+**Formats:** png, jpg
 
 **Methods:** GET
 
@@ -444,7 +443,6 @@ pos   |7        |プレビュー位置(秒数)
 width |320      |横幅をピクセル単位で指定
 height|180      |縦幅
 size  |320x180  |横x縦をピクセル単位で指定 (優先)
-type  |         |txtの場合はjpgまたはpngで指定する
 
 ### <a name="recorded-program-watch"></a> <font color="#c24186">/recorded/:programId/watch</font>
 
