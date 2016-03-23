@@ -74,6 +74,7 @@ sudo npm install arib-b25-stream-test -g --unsafe
 ```sh
 sudo npm install mirakurun -g --unsafe --production
 ```
+How to register as service? No! It will start automatically by 1 command!
 
 ### Configuration
 ```sh
