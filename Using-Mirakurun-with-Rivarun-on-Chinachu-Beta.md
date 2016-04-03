@@ -44,20 +44,6 @@ node -v
 # -> v5.9.0
 ```
 
-### Install curl `>= 7.40`
-* go [here](https://curl.haxx.se/download.html) to check tarball URL
-Example:
-```sh
-sudo apt-get remove curl libcurl
-cd /tmp/
-wget https://curl.haxx.se/download/curl-7.47.1.tar.gz
-tar -xzvf curl-7.47.1.tar.gz
-cd curl-7.47.1
-./configure
-make
-sudo make install
-```
-
 ### Install PM2 `>= 1.0.0`
 ```
 sudo npm install pm2 -g
