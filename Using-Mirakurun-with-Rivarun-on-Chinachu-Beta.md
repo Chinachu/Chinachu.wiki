@@ -1,4 +1,4 @@
-(draft)
+(draft.v2) **April 4, 2016 Updated**: Scheduler is now supported Mirakurun natively.
 
 **[Mirakurun](https://github.com/kanreisa/Mirakurun)** is Designed for Chinachu Air, **Hyper Powerful** DVR Tuner Server Service!
 
@@ -13,7 +13,7 @@ This is some Advantages of Mirakurun:
 Now Available on Chinachu Beta with using **[Rivarun](https://github.com/kanreisa/Rivarun)**.
 
 ## Current Limitations
-* Maybe **CS** channels isn't supported.
+* Maybe **CS** channels isn't supported. (You can try but some services will conflicted)
 * Can't use **1-seg** manual recording feature.
 * Hasn't tested for PT2
 
@@ -91,6 +91,13 @@ rivarun --b25 --sid 211 15 test.ts
 ### Configuration
 Example of `config.json`:
 ```
+  "schedulerMirakurunPath": "http://unix:/var/run/mirakurun.sock:/",
+  "schedulerEpgRecordTime": 5,
+  "operSchedulerProcessTime" : 5000,
+  "operSchedulerIntervalTime": 600000,
+  "operRecOffsetStart": 3000,
+  "operRecOffsetEnd": -2000,
+...
     {
       "name"        : "PT3-S1",
       "isScrambling": false,
