@@ -13,9 +13,9 @@ This is some Advantages of Mirakurun:
 Now Available on Chinachu Beta with using **[Rivarun](https://github.com/kanreisa/Rivarun)**.
 
 ## Current Limitations
-* Maybe **CS** channels isn't supported. (You can try but some services will conflicted)
+* Maybe **BS and CS** service id will conflicted. (You can try but some services will conflicted)
 * Can't use **1-seg** manual recording feature.
-* Hasn't tested for PT2
+* Hasn't tested for PT2. (feedback please)
 
 ## Stop Chinachu Beta Services
 ```
@@ -102,13 +102,13 @@ Example of `config.json`:
       "name"        : "PT3-S1",
       "isScrambling": false,
       "types"       : [ "BS" ],
-      "command"     : "rivarun --b25 --priority 1 --sid <channel> - -"
+      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch BS/<channel> - -"
     },
     {
       "name"        : "PT3-S2",
       "isScrambling": false,
       "types"       : [ "BS" ],
-      "command"     : "rivarun --b25 --priority 1 --sid <channel> - -"
+      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch BS/<channel> - -"
     },
     {
       "name"        : "PT3-T1",
@@ -122,6 +122,15 @@ Example of `config.json`:
       "types"       : [ "GR" ],
       "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch GR/<channel> - -"
     }
+...
+    { "type": "GR", "channel": "16" },
+    { "type": "GR", "channel": "21" },
+...
+    { "type": "BS", "channel": "BS09_0", "sid": "211" },
+    { "type": "BS", "channel": "BS23_2", "sid": "258" },
+...
+    { "type": "EX", "channel": "ATXHD", "sid": "33435" },
+    { "type": "EX", "channel": "CH585", "sid": "33353" }
 ```
 
 ## Start Chinachu Beta Services
