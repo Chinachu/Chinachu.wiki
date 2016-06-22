@@ -25,15 +25,15 @@ sudo service chinachu-wui stop
 
 ## Dependencies
 
-### Install Node.js `>= 5.9.0`
+### Install Node.js `>= 6.2.0`
 * go [here](https://nodejs.org/en/download/stable/) to check tarball URL
 
 Example:
 ```sh
 cd /tmp/
-wget https://nodejs.org/dist/v5.9.0/node-v5.9.0-linux-x64.tar.xz
-tar Jxf node-v5.9.0-linux-x64.tar.xz
-cd node-v5.9.0-linux-x64/
+wget https://nodejs.org/dist/v6.2.2/node-v6.2.2-linux-x64.tar.xz
+tar Jxf node-v6.2.2-linux-x64.tar.xz
+cd node-v6.2.2-linux-x64/
 sudo cp -uv bin/* /usr/local/bin/
 sudo cp -ruv include/* /usr/local/include/
 sudo cp -ruv lib/* /usr/local/lib/
@@ -41,8 +41,10 @@ sudo cp -ruv share/* /usr/local/share/
 ```
 ```
 node -v
-# -> v5.9.0
+# -> v6.2.2
 ```
+
+* Ofcourse you can use `nave usemain latest`.
 
 ### Install PM2 `>= 1.0.0`
 ```
