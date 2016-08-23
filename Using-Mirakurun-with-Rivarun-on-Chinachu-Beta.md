@@ -1,4 +1,4 @@
-(draft.v2) **April 4, 2016 Updated**: Scheduler is now supported Mirakurun natively.
+(draft.v3) **April 4, 2016 Updated**: Scheduler is now supported Mirakurun natively.
 
 **[Mirakurun](https://github.com/kanreisa/Mirakurun)** is Designed for Chinachu Air, **Hyper Powerful** DVR Tuner Server Service!
 
@@ -13,7 +13,6 @@ This is some Advantages of Mirakurun:
 Now Available on Chinachu Beta with using **[Rivarun](https://github.com/kanreisa/Rivarun)**.
 
 ## Current Limitations
-* Maybe **BS and CS** service id will conflicted. (You can try but some services will conflicted)
 * Can't use **1-seg** manual recording feature.
 * Hasn't tested for PT2. (feedback please)
 
@@ -28,16 +27,10 @@ sudo service chinachu-wui stop
 ### Install Node.js `>= 6.2.0`
 * go [here](https://nodejs.org/en/download/stable/) to check tarball URL
 
-Example:
+Example (Debian/Ubuntu):
 ```sh
-cd /tmp/
-wget https://nodejs.org/dist/v6.2.2/node-v6.2.2-linux-x64.tar.xz
-tar Jxf node-v6.2.2-linux-x64.tar.xz
-cd node-v6.2.2-linux-x64/
-sudo cp -uv bin/* /usr/local/bin/
-sudo cp -ruv include/* /usr/local/include/
-sudo cp -ruv lib/* /usr/local/lib/
-sudo cp -ruv share/* /usr/local/share/
+curl -sL https://deb.nodesource.com/setup_6.x | bash -
+apt-get install -y nodejs
 ```
 ```
 node -v
@@ -100,30 +93,38 @@ Example of `config.json`:
   "operRecOffsetStart": 3000,
   "operRecOffsetEnd": -2000,
 ...
+  "tuners": [
     {
-      "name"        : "PT3-S1",
+      "name"        : "Mirakurun-S1",
       "isScrambling": false,
-      "types"       : [ "BS" ],
-      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch BS/<channel> - -"
+      "types"       : [ "BS", "CS" ],
+      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch <type>/<channel> - -"
     },
     {
-      "name"        : "PT3-S2",
+      "name"        : "Mirakurun-S2",
       "isScrambling": false,
-      "types"       : [ "BS" ],
-      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch BS/<channel> - -"
+      "types"       : [ "BS", "CS" ],
+      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch <type>/<channel> - -"
     },
     {
-      "name"        : "PT3-T1",
+      "name"        : "Mirakurun-T1",
       "isScrambling": false,
       "types"       : [ "GR" ],
       "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch GR/<channel> - -"
     },
     {
-      "name"        : "PT3-T2",
+      "name"        : "Mirakurun-T2",
       "isScrambling": false,
       "types"       : [ "GR" ],
       "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch GR/<channel> - -"
+    },
+    {
+      "name"        : "Mirakurun-EX",
+      "isScrambling": false,
+      "types"       : [ "EX" ],
+      "command"     : "rivarun --b25 --priority 1 --sid <sid> --ch SKY/<channel> - -"
     }
+  ],
 ...
     { "type": "GR", "channel": "16" },
     { "type": "GR", "channel": "21" },
