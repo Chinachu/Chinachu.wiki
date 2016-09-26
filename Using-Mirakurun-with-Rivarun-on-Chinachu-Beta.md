@@ -78,7 +78,8 @@ sudo npm install rivarun -g
 
 ### Test
 ```sh
-rivarun --b25 --sid 211 15 test.ts
+rivarun --b25 --ch BS/BS09_0 --sid 211 15 test.ts
+rivarun --b25 --sid 400211 15 test.ts # same
 ```
 
 ## Chinachu Beta
