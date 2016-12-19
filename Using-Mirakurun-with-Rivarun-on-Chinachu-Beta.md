@@ -14,7 +14,7 @@ Now Available on Chinachu Beta with using **[Rivarun](https://github.com/kanreis
 
 ## Current Limitations
 * Can't use **1-seg** manual recording feature.
-* Hasn't tested for PT2. (feedback please)
+* **[PT2ユーザーはこちらをお読みください](https://gist.github.com/akimasa/a2fc1fc098dee1e27ab88fab3ff27d23)**
 
 ## Stop Chinachu Beta Services
 ```
@@ -24,7 +24,7 @@ sudo service chinachu-wui stop
 
 ## Dependencies
 
-### Install Node.js `>= 6.2.0`
+### Install Node.js `>= 6.5.0`
 * go [here](https://nodejs.org/en/download/stable/) to check tarball URL
 
 Example (Debian/Ubuntu):
@@ -39,7 +39,7 @@ node -v
 
 * Ofcourse you can use `nave usemain latest`.
 
-### Install PM2 `>= 1.0.0`
+### Install PM2 `>= 2.0.0`
 ```
 sudo npm install pm2 -g
 ```
