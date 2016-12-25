@@ -31,7 +31,7 @@ cd ~/chinachu/
 ```
 cp config.sample.json config.json
 vim config.json
-# wuiOpenServerをtrueにするとLAN向けの無認証サーバーが立ち上がります (デフォルトポート:10772)
+# wuiOpenServerをtrueにするとLAN向けの無認証サーバーが立ち上がります (デフォルトポート:20772)
 # tuners の配列を確認。設定例としてPT3以外のチューナー設定も入っているので要注意
 # channels の配列を確認
 # ケツカンマの消し忘れに注意
