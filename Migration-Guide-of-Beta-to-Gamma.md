@@ -7,7 +7,7 @@ Chinachu Gamma は Mirakurun が必須です。導入が未だの場合は下記
 
 ※ Node.js の導入については [Node.js 公式サイトのダウンロードページ](https://nodejs.org/en/download/) から Linux Binaries を取得して展開するか、[パッケージマネージャーを使用する方法](https://nodejs.org/en/download/package-manager/) があります。
 
-**必ず Mirakurun を最新版にアップデートしてください。**
+**必ず Mirakurun を最新版にアップデートしてください。以前のバージョンでは動きません。**
 
 ## 2. チェックアウト / インストール
 Operator と WUI は停止しておいてください。**init.dの削除は不要です。**
