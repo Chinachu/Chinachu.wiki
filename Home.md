@@ -1,3 +1,5 @@
+* [[Beta Installation]]
+* [[Beta Configuration]]
 * [[Gamma Installation]]
 * [[Gamma Configuration]]
 * [[How to Update]]
