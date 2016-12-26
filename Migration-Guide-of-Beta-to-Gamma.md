@@ -21,7 +21,7 @@ git checkout gamma
 新しい設定がいくつか追加されています。 [config.sample.json](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json) を確認してください。
 
 ### 新しい設定
-* `"mirakurunPath"` または `"schedulerMirakurunPath"` を設定してください。これがないと全く動きません。
+* `"mirakurunPath"` または `"schedulerMirakurunPath"` で Mirakurun の接続先を指定できます。デフォルトは `/var/run/mirakurun.sock` です。
 * `"storageLowSpaceThresholdMB"` は MB 単位でストレージの限界閾値を設定できます。これは次の設定に影響します。
 * `"storageLowSpaceAction"` は限界閾値を超えたときの挙動です。
  * `"none"`: 何もしません
