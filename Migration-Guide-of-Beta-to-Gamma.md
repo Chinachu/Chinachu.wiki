@@ -39,6 +39,8 @@ git checkout gamma
 * `"tuners"`
 * `"channels"`
 
+※チャンネル設定は Mirakurun に依存します。
+
 ## 4. 起動
 停止しておいたサービスを起動します。**init.d等の再設定は不要です。**
 
