@@ -36,7 +36,7 @@ vim config.json
 # channels の配列を確認
 # ケツカンマの消し忘れに注意
 ```
-詳しくは [[Configuration]] を参照
+詳しくは [[Beta-Configuration]] を参照
 
 #### 空のルール設定ファイルを作成
 ```
