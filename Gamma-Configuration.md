@@ -12,6 +12,7 @@
 ### config.json
 プロパティ      |種類       |デフォルト値|必須  |説明
 ---------------|-----------|------------|------|-----
+mirakurunPath  |string     |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
 recordedDir    |string     |            |**yes**|録画保存先の相対またはフルパス
 temporaryDir   |string     |            |**yes**|一時保存先の相対またはフルパス
 wuiPort        |number     |(null)      |no    |WUI/APIを動作させるポート番号
