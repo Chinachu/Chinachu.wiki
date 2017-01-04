@@ -10,25 +10,32 @@
 * JSONフォーマットのチェックはこちら http://jsonlint.com/
 
 ### config.json
+新しく増えたプロパティは**太字**。
+
 プロパティ      |種類       |デフォルト値|必須  |説明
 ---------------|-----------|------------|------|-----
-mirakurunPath  |string     |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
+**mirakurunPath**|string   |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
 recordedDir    |string     |            |**yes**|録画保存先の相対またはフルパス
 temporaryDir   |string     |            |**yes**|一時保存先の相対またはフルパス
-wuiPort        |number     |(null)      |no    |WUI/APIを動作させるポート番号
+wuiPort        |number     |(`null`)    |no    |WUI/APIを動作させるポート番号
 recordedFormat |string     |            |**yes**|[[Configuration/recordedFormat]]
 recordedCommand|string     |            |no    |[[Configuration/recordedCommand]]
+**normalizationForm**|string(enum)|(無変換) |no    |[Unicode 正規化形式](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/normalize): `"NFC"|"NFD"|"NFKC"|"NFKD"`
 wuiUsers       |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]]
-wuiAllowCountries|array    |[]          |no    |["JP"]等と設定することで接続元IPの国を制限する
-wuiHost        |string,null|"0.0.0.0"   |no    |WUI/APIを動作させるホスト名
-wuiTlsKeyPath  |string,null|(null)      |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス
-wuiTlsCertPath |string,null|(null)      |no    |WUI/APIに設定するTLS証明書への相対またはフルパス
-wuiOpenServer  |boolean    |(true)      |no    |LAN用の無認証サーバーを使う
-wuiOpenPort    |number     |20772       |no    |無認証サーバーのポート
-wuiXFF         |boolean    |(false)     |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする
-operTweeter    |boolean    |(false)     |no    |[[Configuration/operTweeter]]
+wuiAllowCountries|array    |`[]`        |no    |`["JP"]`等と設定することで接続元IPの国を制限する
+wuiHost        |string,null|`"0.0.0.0"` |no    |WUI/APIを動作させるホスト名
+wuiTlsKeyPath  |string,null|(`null`)    |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス
+wuiTlsCertPath |string,null|(`null`)    |no    |WUI/APIに設定するTLS証明書への相対またはフルパス
+wuiOpenServer  |boolean    |(`true`)    |no    |LAN用の無認証サーバーを使う
+wuiOpenPort    |number     |`20772`     |no    |無認証サーバーのポート
+wuiXFF         |boolean    |(`false`)   |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする
+operTweeter    |boolean    |(`false`)   |no    |[[Configuration/operTweeter]]
 operTweeterAuth|object     |            |no    |[[Configuration/operTweeter]]
 operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
+**storageLowSpaceThresholdMB**|number|`3000`|no|ストレージの限界閾値
+**storageLowSpaceAction**|string(enum)|`"remove"`|no|限界閾値を超えたときの挙動: `"none"|"stop"|"remove"`
+**storageLowSpaceNotifyTo**|string|     |no    |限界閾値を超えたときのメールアラート通知先
+**storageLowSpaceCommand** |string|     |no    |限界閾値を超えたときに実行するコマンド
 
 ### rules.json
 配列として次のプロパティのあるオブジェクトを無制限に指定することができます
