@@ -1,4 +1,4 @@
-## config.json / recordedFormat
+## [config.json](Gamma-Configuration) / recordedFormat
 録画ファイル名のフォーマット。`/`でディレクトリを掘ることができます。
 
 ### マクロ一覧
