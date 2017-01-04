@@ -1,4 +1,4 @@
-## config.json / recordedCommand
+## [config.json](Gamma-Configuration) / recordedCommand
 録画後に任意のコマンドを実行する
 
 ### Usage
