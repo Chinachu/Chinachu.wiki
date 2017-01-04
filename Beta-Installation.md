@@ -23,6 +23,7 @@ sudo -i -u chinachu
 ```
 git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
 cd ~/chinachu/
+git checkout beta
 ./chinachu installer
 # Auto を選択
 ```
