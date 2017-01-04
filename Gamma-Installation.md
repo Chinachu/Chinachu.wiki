@@ -61,7 +61,7 @@ echo [] > rules.json
 ./chinachu service wui execute
 # 問題なく起動できたらCtrl+\で終了
 
-./chinachu update -f
+./chinachu update
 # EPG取得テスト
 ```
 
