@@ -17,18 +17,19 @@
 **mirakurunPath**|string   |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
 recordedDir    |string     |            |**yes**|録画保存先の相対またはフルパス
 temporaryDir   |string     |            |**yes**|一時保存先の相対またはフルパス
-wuiPort        |number     |(`null`)    |no    |WUI/APIを動作させるポート番号
 recordedFormat |string     |            |**yes**|[[Configuration/recordedFormat]]
 recordedCommand|string     |            |no    |[[Configuration/recordedCommand]]
 **normalizationForm**|string(enum)|(無変換) |no    |[Unicode 正規化形式](https://developer.mozilla.org/ja/docs/Web/JavaScript/Reference/Global_Objects/String/normalize): `"NFC"|"NFD"|"NFKC"|"NFKD"`
-wuiUsers       |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]]
-wuiAllowCountries|array    |`[]`        |no    |`["JP"]`等と設定することで接続元IPの国を制限する
-wuiHost        |string,null|`"0.0.0.0"` |no    |WUI/APIを動作させるホスト名
-wuiTlsKeyPath  |string,null|(`null`)    |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス
-wuiTlsCertPath |string,null|(`null`)    |no    |WUI/APIに設定するTLS証明書への相対またはフルパス
 wuiOpenServer  |boolean    |(`true`)    |no    |LAN用の無認証サーバーを使う
-wuiOpenPort    |number     |`20772`     |no    |無認証サーバーのポート
-wuiXFF         |boolean    |(`false`)   |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする
+**wuiOpenHost**|string     |(自動)      |no    |※自動でうまくいかない場合はサーバーのプライベートIPv4アドレスを指定する
+**wuiOpenPort**|number     |`20772`     |no    |WUI/APIを動作させる無認証ポート
+_wuiHost_      |string,null|`"0.0.0.0"` |no    |WUI/APIを動作させるホスト名 (廃止予定)
+_wuiPort_      |number     |(`null`)    |no    |WUI/APIを動作させるポート番号 (廃止予定)
+_wuiUsers_     |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]] (廃止予定)
+_wuiAllowCountries_|array    |`[]`        |no    |`["JP"]`等と設定することで接続元IPの国を制限する (廃止予定)
+_wuiTlsKeyPath_|string,null|(`null`)    |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス (廃止予定)
+_wuiTlsCertPath_|string,null|(`null`)    |no    |WUI/APIに設定するTLS証明書への相対またはフルパス (廃止予定)
+_wuiXFF_       |boolean    |(`false`)   |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする (廃止予定)
 operTweeter    |boolean    |(`false`)   |no    |[[Configuration/operTweeter]]
 operTweeterAuth|object     |            |no    |[[Configuration/operTweeter]]
 operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
