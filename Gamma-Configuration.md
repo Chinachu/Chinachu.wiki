@@ -23,13 +23,13 @@ recordedCommand|string     |            |no    |[[Configuration/recordedCommand]
 wuiOpenServer  |boolean    |(`true`)    |no    |LAN用の無認証サーバーを使う
 **wuiOpenHost**|string     |(自動)      |no    |※自動でうまくいかない場合はサーバーのプライベートIPv4アドレスを指定する
 **wuiOpenPort**|number     |`20772`     |no    |WUI/APIを動作させる無認証ポート
-_wuiHost_      |string,null|`"0.0.0.0"` |no    |WUI/APIを動作させるホスト名 (廃止予定)
-_wuiPort_      |number     |(`null`)    |no    |WUI/APIを動作させるポート番号 (廃止予定)
-_wuiUsers_     |array      |            |no    |WUI/APIにBASIC認証を有効にする場合に設定 [[Configuration/wuiUsers]] (廃止予定)
-_wuiAllowCountries_|array    |`[]`        |no    |`["JP"]`等と設定することで接続元IPの国を制限する (廃止予定)
-_wuiTlsKeyPath_|string,null|(`null`)    |no    |WUI/APIに設定するTLS秘密鍵への相対またはフルパス (廃止予定)
-_wuiTlsCertPath_|string,null|(`null`)    |no    |WUI/APIに設定するTLS証明書への相対またはフルパス (廃止予定)
-_wuiXFF_       |boolean    |(`false`)   |no    |信頼できるリバースプロクシ下でXFFヘッダ利用を有効にする (廃止予定)
+_wuiHost_      |string,null|`"0.0.0.0"` |no    |(廃止予定)
+_wuiPort_      |number     |(`null`)    |no    |(廃止予定)
+_wuiUsers_     |array      |            |no    |(廃止予定)
+_wuiAllowCountries_|array    |`[]`        |no    |(廃止予定)
+_wuiTlsKeyPath_|string,null|(`null`)    |no    |(廃止予定)
+_wuiTlsCertPath_|string,null|(`null`)    |no    |(廃止予定)
+_wuiXFF_       |boolean    |(`false`)   |no    |(廃止予定)
 operTweeter    |boolean    |(`false`)   |no    |[[Configuration/operTweeter]]
 operTweeterAuth|object     |            |no    |[[Configuration/operTweeter]]
 operTweeterFormat|object   |            |no    |[[Configuration/operTweeter]]
