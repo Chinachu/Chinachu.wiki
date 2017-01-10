@@ -37,6 +37,7 @@ cd ~/chinachu/
 ```
 
 ## 4. 設定
+
 ```
 cp config.sample.json config.json
 vim config.json
@@ -62,7 +63,7 @@ echo [] > rules.json
 # 問題なく起動できたらCtrl+\で終了
 
 ./chinachu update
-# EPG取得テスト
+# EPG取得テスト（エラーが出た場合は恐らく Mirakurun に接続できていません）
 ```
 
 ## 6. システムへのLSB Init Script設定
@@ -90,3 +91,4 @@ sudo service chinachu-wui start
 
 ***
 ブラウザーからWUIにアクセスし、設定を変更できます。
+デフォルトは 20772 番ポートです。
