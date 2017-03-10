@@ -33,7 +33,7 @@ Chinachu Gamma は Mirakurun が必須です。導入が未だの場合は下記
 curl -X PUT "http://localhost:40772/api/config/channels/scan"
 ```
 
-### 参考: Mirakurun の API ドキュメント (mirakurun@2.3.0～)
+### 参考: Mirakurun の API ドキュメント (mirakurun@2.2.0～)
 
 * http://Mirakurunのホスト:40772/api/debug
 
