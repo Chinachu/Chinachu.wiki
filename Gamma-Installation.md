@@ -21,6 +21,22 @@ Chinachu Gamma は Mirakurun が必須です。導入が未だの場合は下記
 
 **必ず Mirakurun を最新版にアップデートしてください。以前のバージョンでは動きません。インストールしただけでは γ で使えません。設定まで済ませてください。Mirakurun設定機能は Air で実装予定です。**
 
+### チャンネルスキャン (mirakurun@2.1.0～)
+
+地上波に限り、チャンネルスキャンできるようになりました。チャンネル設定ミス等を防ぐことができます。
+平日の日中等、放送休止がない時間帯のスキャンをお勧めします。
+
+![](https://yabumi.cc/159f3cddffd314b82e6eac2d.gif)
+
+下記のように Channel Scan API を叩くことで自動的にスキャンした後設定保存されます。
+```sh
+curl -X PUT "http://localhost:40772/api/config/channels/scan"
+```
+
+### 参考: Mirakurun の API ドキュメント (mirakurun@2.3.0～)
+
+* http://Mirakurunのホスト:40772/api/debug
+
 ## 2. 実行ユーザーを作る (任意)
 * いつも使っているユーザーがあれば、そちらでかまいません。rootでは動作させないでください。
 ```
