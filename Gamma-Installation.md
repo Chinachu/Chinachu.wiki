@@ -1,4 +1,4 @@
-※ systemd 対応版は[こちら](Gamma-Installation-V2)
+※ **systemd/vaapi 対応版は[こちら](Gamma-Installation-V2)**
 
 ### Debian Squeeze, Debian Wheezy (sysvinit)
 
