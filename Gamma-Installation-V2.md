@@ -1,4 +1,4 @@
-### Debian Jessie (systemd)
+### Debian jessie/stretch/sid (systemd)
 ```sh
 sudo apt-get install build-essential curl git-core vainfo
 
@@ -41,9 +41,43 @@ cd ~/chinachu/
 # Auto を選択
 ```
 ## 4. 設定
+```
+cp config.sample.json config.json
+vim config.json
+```
+* `"uid"` には通常 `1000` または `"実行ユーザー名"` を指定します。
+* `"vaapiEnabled"` を true にするとストリーミング再生時にHW支援を使用します。**別途 ffmpeg をビルドする必要があります。Chinachuが内部ビルドしたffmpegは削除してください！**(`./usr/bin/ffmpeg`)
+* `"mirakurunPath"` または `"schedulerMirakurunPath"` で Mirakurun の接続先を指定できます。デフォルトは `/var/run/mirakurun.sock` です。
+* `"storageLowSpaceThresholdMB"` は MB 単位でストレージの限界閾値を設定できます。これは次の設定に影響します。
+* `"storageLowSpaceAction"` は限界閾値を超えたときの挙動です。
+ * `"none"`: 何もしません
+ * `"stop"`: 録画を停止します
+ * `"remove"`: 一番古い録画を削除していきます (推奨)
+* `"storageLowSpaceNotifyTo"` で限界閾値を超えたときのメールアラート通知先を設定できます。文字列です。
+* `"storageLowSpaceCommand"` で限界閾値を超えたときに実行するコマンドを設定できます。
+
+詳しくは [[Gamma-Configuration]] を参照
+
+### 空のルール設定ファイルを作成
+```
+echo [] > rules.json
+```
+
 ## 5. 動作チェック
-## 6. スタートアップ登録
+```
+./chinachu service wui execute
+# 問題なく起動できたらCtrl+\で終了
+
+./chinachu update
+# EPG取得テスト（エラーが出た場合は恐らく Mirakurun に接続できていません）
+```
+
+## 6. サービス開始・スタートアップ登録
 ```sh
 sudo pm2 start processes.json
 sudo pm2 save
 ```
+
+***
+ブラウザーからWUIにアクセスし、設定を変更できます。
+デフォルトは 20772 番ポートです。
