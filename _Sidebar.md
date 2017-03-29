@@ -1,7 +1,7 @@
 ### Chinachu γ
 * [β からの移行手順](Migration-Guide-of-Beta-to-Gamma)
-* [インストール方法](Gamma-Installation)
-* [設定リファレンス](Gamma-Configuration-V2)
+* [インストール方法](Gamma-Installation-V2)
+* [設定リファレンス](Gamma-Configuration)
 * [アップデート方法](How-to-Update)
 * [REST API](REST-API)
 * [CLI](CLI)
