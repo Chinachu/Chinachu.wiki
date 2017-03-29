@@ -14,7 +14,11 @@
 
 プロパティ      |種類       |デフォルト値|必須  |説明
 ---------------|-----------|------------|------|-----
+**uid**        |number,string|          |yes(pm2)|rootで立ち上げた時に指定したuidに降格
+**gid**        |string     |`"video"`   |no    |VAAPI を利用する場合必要
 **mirakurunPath**|string   |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
+**vaapiEnabled**|boolean   |`false`     |no    |ffmpegでVAAPIを使う (Chinachu内部ビルドのffmpeg削除の上、別途ビルド必須)
+**vaapiDevice**|string     |`"/dev/dri/renderD128"`|no|VAAPI有効時必須
 recordedDir    |string     |            |**yes**|録画保存先の相対またはフルパス
 temporaryDir   |string     |            |**yes**|一時保存先の相対またはフルパス
 recordedFormat |string     |            |**yes**|[[Configuration/recordedFormat]]
