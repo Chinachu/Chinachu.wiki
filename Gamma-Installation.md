@@ -1,3 +1,5 @@
+※ systemd 対応版は[こちら](Gamma-Installation-V2)
+
 ### Debian Squeeze, Debian Wheezy (sysvinit)
 
 #### 必要なパッケージ
