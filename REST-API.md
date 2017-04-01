@@ -32,6 +32,7 @@ Chinachu WUI REST API Document
       * [/recorded/:programId/file](#recorded-program-file)
       * [/recorded/:programId/preview](#recorded-program-preview)
       * [/recorded/:programId/watch](#recorded-program-watch)
+      * [/channel/:channelId/logo](#channel-channel-logo)
 
 ## Requests & Responses
 
@@ -465,3 +466,11 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 **Parameters**
 
 [/recording/:programId/watch](#recording-program-watch) 参照
+
+### <a name="channel-channel-logo"></a> <font color="#c24186">/channel/:programId/logo</font>
+
+チャンネルロゴ取得
+
+**Formats:** png
+
+**Methods:** GET
