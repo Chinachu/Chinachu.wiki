@@ -468,7 +468,7 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 [/recording/:programId/watch](#recording-program-watch) 参照
 
 ### <a name="channel-channel-logo"></a> <font color="#c24186">/channel/:programId/logo</font>
-
+<!-- 17/4/2 γ -->
 チャンネルロゴ取得
 
 **Formats:** png
