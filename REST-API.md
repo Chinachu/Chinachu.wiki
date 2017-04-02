@@ -35,6 +35,12 @@ Chinachu WUI REST API Document
       * [/recorded/:programId/preview](#recorded-program-preview)
       * [/recorded/:programId/watch](#recorded-program-watch)
       * [/channel/:channelId/logo](#channel-channel-logo)
+      * [/channel/:channelId/watch](#channel-channel-watch)
+      * [/config](#config)
+      * [/log/:name](#log)
+      * [/log/:name/stream](#log-stream)
+      * [/status](#status)
+      * [/storage](#storage)
 
 ## Requests & Responses
 
@@ -399,6 +405,8 @@ Schedule (番組表) 取得
 * スクランブルがかかっている場合は409エラーが返ります。
 * 録画中のファイルが消失している場合は410エラーが返ります。
 
+注意: このAPIで手に入るmp4ファイルは長さデータが入っていない不完全なものです。
+
 **URI:** `/recorded/:programId/watch.format`
 
 **Formats**
@@ -421,9 +429,77 @@ Schedule (番組表) 取得
 
 **Methods:** GET
 
+### <a name="channel-channel-watch"></a> /channel/:programId/watch
+<!-- 2017/04/02 γ f1a8254 -->
+リアルタイムストリーミング再生
+
+**URI:** `/channel/:programId/watch.format`
+
+**Formats:** xspf, m2ts, webm
+
+**Methods:** GET
+
+**Parameters:**
+[動画パラメータ](#video-parametor)参照
+
+### <a name="config"></a> /config
+<!-- 2017/04/02 γ f1a8254 -->
+コンフィグ
+
+**URI:** `/config.format`
+
+**Formats:** json
+
+**Methods:** 
+ * GET: 取得
+ * PUT: 保存
+
+### <a name="log"></a> /log/:name
+<!-- 2017/04/02 γ f1a8254 -->
+ログ取得
+nameにはファイル名が入ります（wui, operator, scheduler）
+
+**URI:** `/log/:name.format`
+
+**Formats:** json
+
+**Methods:** GET
+
+### <a name="log-stream"></a> /log/:name/stream
+<!-- 2017/04/02 γ f1a8254 -->
+ログストリーミング取得
+nameにはファイル名が入ります（wui, operator, scheduler）
+
+**URI:** `/log/:name/stream.format`
+
+**Formats:** json
+
+**Methods:** GET
+
+### <a name="status"></a> /status
+<!-- 2017/04/02 γ f1a8254 -->
+サーバー情報取得
+
+**URI:** `/status.format`
+
+**Formats:** json
+
+**Methods:** GET
+
+### <a name="storage"></a> /storage
+<!-- 2017/04/02 γ f1a8254 -->
+ストレージ情報取得
+
+**URI:** `/storage.format`
+
+**Formats:** json
+
+**Methods:** GET
+
 ## <a name="parametor"></a> Parametors
 ### <a name="image-parametor"></a> Image Parametor
 <!-- 2017/04/02 γ f1a8254 -->
+
 key   |default  |memo
 ------|---------|-----
 pos   |7        |プレビュー位置(秒数)
