@@ -1,5 +1,8 @@
 Chinachu WUI REST API Document
 
+<!-- 文書の保守性を高める為に、各項に最新更新日及びcommit tagを記録しています。 -->
+<!-- 全体的に更新した場合はページ最下部にあるAboutの日付を変更して下さい。 -->
+
 #### Document Contents:
 
   * **Requests & Responses**
@@ -12,8 +15,7 @@ Chinachu WUI REST API Document
       * [/scheduler/force](#scheduler-force)
       * [/rules](#rules)
       * [/rules/:ruleNum](#rules-rule)
-      * [/rules/:ruleNum/enable](#rules-rule-enable)
-      * [/rules/:ruleNum/disable](#rules-rule-disable)
+      * [/rules/:ruleNum/:action](#rules-rule-action)
       * [/program/:programId](#program)
       * [/schedule](#schedule)
       * [/schedule/programs](#schedule-programs)
@@ -44,7 +46,7 @@ Chinachu WUI REST API Document
 https?://host:port/api/
 ```
 
-通信の内容を暗号化し、保護するには [wuiTlsKeyPath, wuiTlsKeyPathを設定](Configuration) してTLSを有効化してください
+通信の内容を暗号化し、保護するには [wuiTlsKeyPath, wuiTlsKeyPath](Configuration) を設定してTLSを有効化してください
 
 ### <a name="formats"></a> Request and Response Formats
 
@@ -80,8 +82,8 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 ## Resources
 
-### <a name="scheduler"></a> <font color="#c24186">/scheduler</font>
-
+### <a name="scheduler"></a>/scheduler
+<!-- 2017/04/02 γ f1a8254 -->
 スケジューラ
 
 **URI:** `/scheduler.format`
@@ -93,20 +95,18 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * GET: Schedulerの実行結果
  * PUT: Schedulerを実行
 
-### <a name="scheduler-force"></a> <font color="#c24186">/scheduler/force</font>
-
-強制的にスケジューラを実行
+### <a name="scheduler-force"></a> /scheduler/force
+<!-- 2017/04/02 γ f1a8254 -->
+強制的にスケジューラを実行(EPGデータ再取得)
 
 **URI:** `/scheduler/force.format`
 
 **Formats:** json
 
-**Methods**
+**Methods** PUT
 
- * PUT: Schedulerを実行 (EPGデータ再取得)
-
-### <a name="rules"></a> <font color="#c24186">/rules</font>
-
+### <a name="rules"></a> /rules
+<!-- 2017/04/02 γ f1a8254 -->
 予約ルール
 
 * ルールの条件が空の場合は400エラーが返ります。 (POST)
@@ -120,8 +120,8 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * GET: 自動予約ルール一覧
  * POST: 新規ルール追加
 
-### <a name="rules-rule"></a> <font color="#c24186">/rules/:ruleNum</font>
-
+### <a name="rules-rule"></a> /rules/:ruleNum
+<!-- 2017/04/02 γ f1a8254 -->
 自動予約ルール
 
 * ルールが見つからなかった場合は404エラーが返ります。
@@ -137,32 +137,22 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * PUT: ルール編集
  * DELETE: ルール削除
 
-### <a name="rules-rule-enable"></a> <font color="#c24186">/rules/:ruleNum/enable</font>
+### <a name="rules-rule-action"></a> /rules/:ruleNum/:action
+<!-- 2017/04/02 γ f1a8254 -->
+自動予約ルール設定
 
-自動予約ルール有効化
-
-**URI:** `/rules/:ruleNum/enable.format`
-
-**Formats:** json
-
-**Methods**
-
- * PUT: ルールの有効化
-
-### <a name="rules-rule-disable"></a> <font color="#c24186">/rules/:ruleNum/disable</font>
-
-自動予約ルール無効化
-
-**URI:** `/rules/:ruleNum/disable.format`
+**URI:** `/rules/:ruleNum/:action.format`
 
 **Formats:** json
 
-**Methods**
+**Methods** PUT
 
- * PUT: ルールの無効化
+**Parametor**
+ * enable: 有効化
+ * disbale: 無効化
 
-### <a name="program"></a> <font color="#c24186">/program/:programId</font>
-
+### <a name="program"></a> /program/:programId
+<!-- 2017/04/02 γ f1a8254 -->
 プログラム情報
 
 * プログラムが見つからなかった場合は404エラーが返ります。
@@ -177,8 +167,8 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
  * GET: プログラムデータ
  * PUT: 手動予約
 
-### <a name="schedule"></a> <font color="#c24186">/schedule</font>
-
+### <a name="schedule"></a> /schedule
+<!-- 2017/04/02 γ f1a8254 -->
 Schedule (番組表) 取得
 
 **URI:** `/schedule.format`
@@ -188,33 +178,10 @@ Schedule (番組表) 取得
 **Methods**
 
  * GET: 番組表 (チャンネル配列)
+ * HEAD: GET時のHeaderが取得できます。Content-Lengthを取得できます。
 
-### <a name="schedule-programs"></a> <font color="#c24186">/schedule/programs</font>
-
-全プログラムデータ取得
-
-**URI:** `/schedule/programs.format`
-
-**Formats:** json
-
-**Methods**
-
- * GET: プログラムデータ配列
-
-### <a name="schedule-broadcasting"></a> <font color="#c24186">/schedule/broadcasting</font>
-
-全放送中プログラムデータ取得
-
-**URI:** `/schedule/broadcasting.format`
-
-**Formats:** json
-
-**Methods**
-
- * GET: プログラムデータ配列
-
-### <a name="schedule-channel"></a> <font color="#c24186">/schedule/:channelId</font>
-
+### <a name="schedule-channel"></a> /schedule/:channelId
+<!-- 2017/04/02 γ f1a8254 -->
 チャンネル別番組表取得
 
 **URI:** `/schedule/:channelId.format`
@@ -225,8 +192,32 @@ Schedule (番組表) 取得
 
  * GET: 番組表 (指定チャンネル)
 
-### <a name="schedule-channel-programs"></a> <font color="#c24186">/schedule/:channelId/programs</font>
+### <a name="schedule-programs"></a> /schedule/programs
+<!-- 2017/04/02 γ f1a8254 -->
+全プログラムデータ取得
 
+**URI:** `/schedule/programs.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
+### <a name="schedule-broadcasting"></a> /schedule/broadcasting
+<!-- 2017/04/02 γ f1a8254 -->
+全放送中プログラムデータ取得
+
+**URI:** `/schedule/broadcasting.format`
+
+**Formats:** json
+
+**Methods**
+
+ * GET: プログラムデータ配列
+
+### <a name="schedule-channel-programs"></a> /schedule/:channelId/programs
+<!-- 2017/04/02 γ f1a8254 -->
 チャンネルの全プログラムデータ取得
 
 **URI:** `/schedule/:channelId/programs.format`
@@ -237,8 +228,8 @@ Schedule (番組表) 取得
 
  * GET: プログラムデータ配列
 
-### <a name="schedule-channel-broadcasting"></a> <font color="#c24186">/schedule/:channelId/broadcasting</font>
-
+### <a name="schedule-channel-broadcasting"></a> /schedule/:channelId/broadcasting
+<!-- 2017/04/02 γ f1a8254 -->
 チャンネルの全放送中プログラムデータ取得
 
 **URI:** `/schedule/:channelId/broadcasting.format`
@@ -249,7 +240,7 @@ Schedule (番組表) 取得
 
  * GET: プログラムデータ配列
 
-### <a name="reserves"></a> <font color="#c24186">/reserves</font>
+### <a name="reserves"></a> /reserves
 
 予約済プログラムリスト取得
 
@@ -261,7 +252,7 @@ Schedule (番組表) 取得
 
  * GET: 予約済リスト
 
-### <a name="reserves-program"></a> <font color="#c24186">/reserves/:programId</font>
+### <a name="reserves-program"></a> /reserves/:programId
 
 予約済プログラム情報
 
@@ -274,8 +265,8 @@ Schedule (番組表) 取得
  * GET: プログラムデータ
  * DELETE: 手動予約解除
 
-### <a name="recording"></a> <font color="#c24186">/recording</font>
-
+### <a name="recording"></a> /recording
+<!-- 2017/04/02 γ f1a8254 -->
 録画中一覧取得
 
 **URI:** `/recording.format`
@@ -286,8 +277,8 @@ Schedule (番組表) 取得
 
  * GET: 録画中リスト
 
-### <a name="recording-program"></a> <font color="#c24186">/recording/:programId</font>
-
+### <a name="recording-program"></a> /recording/:programId
+<!-- 2017/04/02 γ f1a8254 -->
 録画中プログラム情報
 
 **URI:** `/recording/:programId.format`
@@ -299,18 +290,19 @@ Schedule (番組表) 取得
  * GET: プログラムデータ
  * DELETE: 録画中止
 
-### <a name="recording-program-preview"></a> <font color="#c24186">/recording/:programId/preview</font>
-<!-- 17/4/2 γ -->
+### <a name="recording-program-preview"></a> /recording/:programId/preview
+<!-- 2017/04/02 γ f1a8254 -->
 録画中プログラムプレビュー画像取得
 
 * `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
 * [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
 * スクランブルがかかっている場合は409エラーが返ります。
 * 録画中のファイルが消失している場合は410エラーが返ります。
+* パラメータにtxtを指定するとbase64が返ります。
 
 **URI:** `/recording/:programId/preview.format`
 
-**Formats:** png, jpg
+**Formats:** png, jpg, txt
 
 **Methods:** GET
 
@@ -318,8 +310,8 @@ Schedule (番組表) 取得
 
 [画像パラメータ](#image-parametor)参照
 
-### <a name="recording-program-watch"></a> <font color="#c24186">/recording/:programId/watch</font>
-<!-- 17/4/2 γ -->
+### <a name="recording-program-watch"></a> /recording/:programId/watch
+<!-- 2017/04/02 γ f1a8254 -->
 
 録画中プログラムストリーミング再生
 
@@ -332,7 +324,7 @@ Schedule (番組表) 取得
 **Formats**
 
  * xspf: XSPFプレイリスト
- * mp4, m2ts, webm: トランスコード・ストリーミング再生
+ * m2ts, webm: トランスコード・ストリーミング再生
 
 **Methods:** GET
 
@@ -340,8 +332,8 @@ Schedule (番組表) 取得
 
 [動画パラメータ](#video-parametor)参照
 
-### <a name="recorded"></a> <font color="#c24186">/recorded</font>
-<!-- 17/4/2 γ -->
+### <a name="recorded"></a> /recorded
+<!-- 2017/04/02 γ f1a8254 -->
 録画済プログラムリスト
 
 **URI:** `/recorded.format`
@@ -353,8 +345,8 @@ Schedule (番組表) 取得
  * GET: 録画済リスト
  * PUT: 録画済リストクリーンアップ
 
-### <a name="recorded-program"></a> <font color="#c24186">/recorded/:programId</font>
-<!-- 17/4/2 γ -->
+### <a name="recorded-program"></a> /recorded/:programId
+<!-- 2017/04/02 γ f1a8254 -->
 録画済プログラム情報
 
 **URI:** `/recorded/:programId.format`
@@ -366,8 +358,8 @@ Schedule (番組表) 取得
  * GET: プログラムデータ
  * DELETE: プログラムデータ削除
 
-### <a name="recorded-program-file"></a> <font color="#c24186">/recorded/:programId/file</font>
-<!-- 17/4/2 γ -->
+### <a name="recorded-program-file"></a> /recorded/:programId/file
+<!-- 2017/04/02 γ f1a8254 -->
 録画済プログラムファイル
 
 **URI:** `/recorded/:programId/file.format`
@@ -379,8 +371,8 @@ Schedule (番組表) 取得
  * GET: ファイル/ファイル情報
  * DELETE: ファイル削除
 
-### <a name="recorded-program-preview"></a> <font color="#c24186">/recorded/:programId/preview</font>
-<!-- 17/4/2 γ -->
+### <a name="recorded-program-preview"></a> /recorded/:programId/preview
+<!-- 2017/04/02 γ f1a8254 -->
 録画済プログラムプレビュー画像取得
 
 * `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
@@ -399,8 +391,8 @@ Schedule (番組表) 取得
 
 [画像パラメータ](#image-parametor)参照
 
-### <a name="recorded-program-watch"></a> <font color="#c24186">/recorded/:programId/watch</font>
-<!-- 17/4/2 γ -->
+### <a name="recorded-program-watch"></a> /recorded/:programId/watch
+<!-- 2017/04/02 γ f1a8254 -->
 録画済プログラムストリーミング再生
 
 * [wuiStreamer](Configuration) が有効になっていないと403エラーが返ります。
@@ -411,18 +403,16 @@ Schedule (番組表) 取得
 
 **Formats**
 
-<!-- * m3u8: HLSプレイリスト (Experimental) -->
  * xspf: XSPFプレイリスト
  * mp4, m2ts, webm: トランスコード・ストリーミング再生
 
 **Methods:** GET
 
-**Parameters**
-
+**Parameters:**
 [動画パラメータ](#video-parametor)参照
 
-### <a name="channel-channel-logo"></a> <font color="#c24186">/channel/:programId/logo</font>
-<!-- 17/4/2 γ -->
+### <a name="channel-channel-logo"></a> /channel/:programId/logo
+<!-- 2017/04/02 γ f1a8254 -->
 チャンネルロゴ取得
 
 **URI:** `/channel/:programId/logo.format`
@@ -431,8 +421,9 @@ Schedule (番組表) 取得
 
 **Methods:** GET
 
-## <a name="parametor"></a> <font color="#c24186">Parametors</font>
-### <a name="image-parametor"></a> <font color="#c24186">Image Parametor</font>
+## <a name="parametor"></a> Parametors
+### <a name="image-parametor"></a> Image Parametor
+<!-- 2017/04/02 γ f1a8254 -->
 key   |default  |memo
 ------|---------|-----
 pos   |7        |プレビュー位置(秒数)
@@ -442,8 +433,8 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 注意: recording（録画中）はposの指定が出来ません。
 
-### <a name="video-parametor"></a> <font color="#c24186">Video Parametor</font>
-
+### <a name="video-parametor"></a> Video Parametor
+<!-- 2017/04/02 γ f1a8254 -->
 * xspf: XSPFプレイリスト
 
 key     |default  |memo
