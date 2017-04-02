@@ -19,6 +19,8 @@
 **mirakurunPath**|string   |[...](https://github.com/Chinachu/Chinachu/blob/gamma/config.sample.json#L2)|no|Mirakurunのパス(URL)
 **vaapiEnabled**|boolean   |`false`     |no    |ffmpegでVAAPIを使う (Chinachu内部ビルドのffmpeg削除の上、別途ビルド必須)
 **vaapiDevice**|string     |`"/dev/dri/renderD128"`|no|VAAPI有効時必須
+**excludeServices**|number[]|`[]`       |      |除外するサービス(チャンネル) (id→ mirakurun:40772/api/services)
+**serviceOrder**|number[]  |`[]`        |      |サービス(チャンネル)の並び順指定 (id→ mirakurun:40772/api/services)
 recordedDir    |string     |            |**yes**|録画保存先の相対またはフルパス
 temporaryDir   |string     |            |**yes**|一時保存先の相対またはフルパス
 recordedFormat |string     |            |**yes**|[[Configuration/recordedFormat]]
