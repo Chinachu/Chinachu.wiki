@@ -41,6 +41,10 @@ Chinachu WUI REST API Document
       * [/log/:name/stream](#log-stream)
       * [/status](#status)
       * [/storage](#storage)
+  * Parameters and About
+      * [Image Parameters](#image-parameter)
+      * [Video Parameters](#video-parameter)
+      * [About](#about)
 
 ## Requests & Responses
 
@@ -153,9 +157,9 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 **Methods** PUT
 
-**Parametor**
+**Parameter**
  * enable: 有効化
- * disbale: 無効化
+ * disable: 無効化
 
 ### <a name="program"></a> /program/:programId
 <!-- 2017/04/02 γ f1a8254 -->
@@ -314,7 +318,7 @@ Schedule (番組表) 取得
 
 **Parameters**
 
-[画像パラメータ](#image-parametor)参照
+[画像パラメータ](#image-parameter)参照
 
 ### <a name="recording-program-watch"></a> /recording/:programId/watch
 <!-- 2017/04/02 γ f1a8254 -->
@@ -336,7 +340,7 @@ Schedule (番組表) 取得
 
 **Parameters**
 
-[動画パラメータ](#video-parametor)参照
+[動画パラメータ](#video-parameter)参照
 
 ### <a name="recorded"></a> /recorded
 <!-- 2017/04/02 γ f1a8254 -->
@@ -395,7 +399,7 @@ Schedule (番組表) 取得
 
 **Parameters**
 
-[画像パラメータ](#image-parametor)参照
+[画像パラメータ](#image-parameter)参照
 
 ### <a name="recorded-program-watch"></a> /recorded/:programId/watch
 <!-- 2017/04/02 γ f1a8254 -->
@@ -417,7 +421,7 @@ Schedule (番組表) 取得
 **Methods:** GET
 
 **Parameters:**
-[動画パラメータ](#video-parametor)参照
+[動画パラメータ](#video-parameter)参照
 
 ### <a name="channel-channel-logo"></a> /channel/:programId/logo
 <!-- 2017/04/02 γ f1a8254 -->
@@ -440,7 +444,7 @@ Schedule (番組表) 取得
 **Methods:** GET
 
 **Parameters:**
-[動画パラメータ](#video-parametor)参照
+[動画パラメータ](#video-parameter)参照
 
 ### <a name="config"></a> /config
 <!-- 2017/04/02 γ f1a8254 -->
@@ -496,8 +500,8 @@ nameにはファイル名が入ります（wui, operator, scheduler）
 
 **Methods:** GET
 
-## <a name="parametor"></a> Parametors
-### <a name="image-parametor"></a> Image Parametor
+## <a name="parameter"></a> Parameters & About
+### <a name="image-parameter"></a> Image Parameter
 <!-- 2017/04/02 γ f1a8254 -->
 
 key   |default  |memo
@@ -509,7 +513,7 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 注意: recording（録画中）はposの指定が出来ません。
 
-### <a name="video-parametor"></a> Video Parametor
+### <a name="video-parameter"></a> Video Parameter
 <!-- 2017/04/02 γ f1a8254 -->
 * xspf: XSPFプレイリスト
 
@@ -540,5 +544,5 @@ r       |(無指定) |映像フレームレート(例:24)
 ffmpegを使用しないパススルー再生が可能です
 
 
-## About
+### <a name="about"></a>About
 この文書は 2017/04/02 現在最新コミットである Chinachu γ `f1a8254` に準拠しています。
