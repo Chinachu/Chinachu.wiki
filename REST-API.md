@@ -82,7 +82,7 @@ Chinachu REST API では以下のようなステータスコードを返すよ�
 
 ### <a name="scheduler"></a> <font color="#c24186">/scheduler</font>
 
-Scheduler
+スケジューラ
 
 **URI:** `/scheduler.format`
 
@@ -95,7 +95,7 @@ Scheduler
 
 ### <a name="scheduler-force"></a> <font color="#c24186">/scheduler/force</font>
 
-Scheduler
+強制的にスケジューラを実行
 
 **URI:** `/scheduler/force.format`
 
@@ -107,7 +107,7 @@ Scheduler
 
 ### <a name="rules"></a> <font color="#c24186">/rules</font>
 
-Rules
+予約ルール
 
 * ルールの条件が空の場合は400エラーが返ります。 (POST)
 
@@ -139,7 +139,7 @@ Rules
 
 ### <a name="rules-rule-enable"></a> <font color="#c24186">/rules/:ruleNum/enable</font>
 
-自動予約ルールの有効化
+自動予約ルール有効化
 
 **URI:** `/rules/:ruleNum/enable.format`
 
@@ -151,7 +151,7 @@ Rules
 
 ### <a name="rules-rule-disable"></a> <font color="#c24186">/rules/:ruleNum/disable</font>
 
-自動予約ルールの無効化
+自動予約ルール無効化
 
 **URI:** `/rules/:ruleNum/disable.format`
 
@@ -163,7 +163,7 @@ Rules
 
 ### <a name="program"></a> <font color="#c24186">/program/:programId</font>
 
-Program
+プログラム情報
 
 * プログラムが見つからなかった場合は404エラーが返ります。
 * 既に予約されていた場合は409エラーが返ります。 (PUT)
@@ -179,7 +179,7 @@ Program
 
 ### <a name="schedule"></a> <font color="#c24186">/schedule</font>
 
-Schedule (番組表)
+Schedule (番組表) 取得
 
 **URI:** `/schedule.format`
 
@@ -191,7 +191,7 @@ Schedule (番組表)
 
 ### <a name="schedule-programs"></a> <font color="#c24186">/schedule/programs</font>
 
-全プログラムデータ
+全プログラムデータ取得
 
 **URI:** `/schedule/programs.format`
 
@@ -203,7 +203,7 @@ Schedule (番組表)
 
 ### <a name="schedule-broadcasting"></a> <font color="#c24186">/schedule/broadcasting</font>
 
-全放送中プログラムデータ
+全放送中プログラムデータ取得
 
 **URI:** `/schedule/broadcasting.format`
 
@@ -215,7 +215,7 @@ Schedule (番組表)
 
 ### <a name="schedule-channel"></a> <font color="#c24186">/schedule/:channelId</font>
 
-チャンネル別番組表
+チャンネル別番組表取得
 
 **URI:** `/schedule/:channelId.format`
 
@@ -227,7 +227,7 @@ Schedule (番組表)
 
 ### <a name="schedule-channel-programs"></a> <font color="#c24186">/schedule/:channelId/programs</font>
 
-チャンネルの全プログラムデータ
+チャンネルの全プログラムデータ取得
 
 **URI:** `/schedule/:channelId/programs.format`
 
@@ -239,7 +239,7 @@ Schedule (番組表)
 
 ### <a name="schedule-channel-broadcasting"></a> <font color="#c24186">/schedule/:channelId/broadcasting</font>
 
-チャンネルの全放送中プログラムデータ
+チャンネルの全放送中プログラムデータ取得
 
 **URI:** `/schedule/:channelId/broadcasting.format`
 
@@ -251,7 +251,7 @@ Schedule (番組表)
 
 ### <a name="reserves"></a> <font color="#c24186">/reserves</font>
 
-予約済
+予約済プログラムリスト取得
 
 **URI:** `/reserves.format`
 
@@ -263,7 +263,7 @@ Schedule (番組表)
 
 ### <a name="reserves-program"></a> <font color="#c24186">/reserves/:programId</font>
 
-予約済のプログラム情報
+予約済プログラム情報
 
 **URI:** `/reserves/:programId.format`
 
@@ -276,7 +276,7 @@ Schedule (番組表)
 
 ### <a name="recording"></a> <font color="#c24186">/recording</font>
 
-録画中
+録画中一覧取得
 
 **URI:** `/recording.format`
 
@@ -288,7 +288,7 @@ Schedule (番組表)
 
 ### <a name="recording-program"></a> <font color="#c24186">/recording/:programId</font>
 
-録画中のプログラム情報
+録画中プログラム情報
 
 **URI:** `/recording/:programId.format`
 
@@ -300,8 +300,8 @@ Schedule (番組表)
  * DELETE: 録画中止
 
 ### <a name="recording-program-preview"></a> <font color="#c24186">/recording/:programId/preview</font>
-
-プレビュー画像を生成します
+<!-- 17/4/2 γ -->
+録画中プログラムプレビュー画像取得
 
 * `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
 * [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
@@ -323,8 +323,9 @@ height|180      |縦幅
 size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 ### <a name="recording-program-watch"></a> <font color="#c24186">/recording/:programId/watch</font>
+<!-- 17/4/2 γ -->
 
-ストリーミング再生
+録画中プログラムストリーミング再生
 
 * [wuiStreamer](Configuration) が有効になっていないと403エラーが返ります。
 * スクランブルがかかっている場合は409エラーが返ります。
@@ -384,7 +385,7 @@ ffmpegを使用しないパススルー再生が可能です
 
 ### <a name="recorded"></a> <font color="#c24186">/recorded</font>
 <!-- 17/4/2 γ -->
-録画済
+録画済プログラムリスト
 
 **URI:** `/recorded.format`
 
@@ -393,11 +394,11 @@ ffmpegを使用しないパススルー再生が可能です
 **Methods**
 
  * GET: 録画済リスト
- * PUT: 録画済リストをクリーンアップ
+ * PUT: 録画済リストクリーンアップ
 
 ### <a name="recorded-program"></a> <font color="#c24186">/recorded/:programId</font>
 <!-- 17/4/2 γ -->
-録画済のプログラム情報
+録画済プログラム情報
 
 **URI:** `/recorded/:programId.format`
 
@@ -406,11 +407,11 @@ ffmpegを使用しないパススルー再生が可能です
 **Methods**
 
  * GET: プログラムデータ
- * DELETE: プログラムデータを削除
+ * DELETE: プログラムデータ削除
 
 ### <a name="recorded-program-file"></a> <font color="#c24186">/recorded/:programId/file</font>
 <!-- 17/4/2 γ -->
-録画済ファイル
+録画済プログラムファイル
 
 **URI:** `/recorded/:programId/file.format`
 
@@ -418,12 +419,12 @@ ffmpegを使用しないパススルー再生が可能です
 
 **Methods**
 
- * GET: ファイルの情報
- * DELETE: ファイルを削除
+ * GET: ファイル/ファイル情報
+ * DELETE: ファイル削除
 
 ### <a name="recorded-program-preview"></a> <font color="#c24186">/recorded/:programId/preview</font>
 <!-- 17/4/2 γ -->
-プレビュー画像を生成します
+録画済プログラムプレビュー画像取得
 
 * `ffmpeg`を利用します。3秒以内に画像が生成されない場合はkillされます。
 * [wuiPreviewer](Configuration) が有効になっていないと403エラーが返ります。
@@ -448,7 +449,7 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 ### <a name="recorded-program-watch"></a> <font color="#c24186">/recorded/:programId/watch</font>
 <!-- 17/4/2 γ -->
-ストリーミング再生
+録画済プログラムストリーミング再生
 
 * [wuiStreamer](Configuration) が有効になっていないと403エラーが返ります。
 * スクランブルがかかっている場合は409エラーが返ります。
@@ -477,3 +478,5 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 **Formats:** png
 
 **Methods:** GET
+
+<!--  -->
