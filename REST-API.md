@@ -316,11 +316,7 @@ Schedule (番組表) 取得
 
 **Parameters**
 
-key   |default  |memo
-------|---------|-----
-width |320      |横幅をピクセル単位で指定
-height|180      |縦幅
-size  |320x180  |横x縦をピクセル単位で指定 (優先)
+[画像パラメータ](#image-parametor)参照
 
 ### <a name="recording-program-watch"></a> <font color="#c24186">/recording/:programId/watch</font>
 <!-- 17/4/2 γ -->
@@ -335,53 +331,14 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 **Formats**
 
- * m3u8: HLSプレイリスト (Experimental)
  * xspf: XSPFプレイリスト
- * m2ts, f4v, flv, webm: トランスコード・ストリーミング再生
+ * mp4, m2ts, webm: トランスコード・ストリーミング再生
 
 **Methods:** GET
 
 **Parameters**
 
-* m3u8: HLSプレイリスト (Experimental)
-
-key     |default   |memo
---------|----------|-----
-t       |10        |セグメントの長さ(秒)
-c:v     |libx264   |ffmpegの引数
-c:a     |libfdk_aac|〃
-b:v     |1M        |動画ビットレート
-b:a     |96k       |音声ビットレート
-s       |1024x576  |映像サイズ
-prefix  |          |
-
-* xspf: XSPFプレイリスト
-
-key     |default  |memo
---------|---------|-----
-ext     |m2ts     |m2ts, f4v, flv, webm, asfから指定
-prefix  |         |
-
-これに合わせて以下のパラメーターを指定できます。
-
-* m2ts, f4v, flv, webm, asf: トランスコード・ストリーミング再生
-
-key     |default  |memo
---------|---------|-----
-ss      |(無指定) |開始位置を秒数で指定。指定しないとライブ再生。
-t       |(無指定) |秒数を指定するとその長さだけ変換。
-f       |(自動)   |コンテナフォーマット。 mpegts, flv, asf, webm
-c:v     |(自動)   |動画コーデック。 copy, libvpx, flv, libx264, wmv2
-c:a     |(自動)   |音声コーデック。 copy, libvorbis, libfdk_aac, wmav2
-b:v     |(無指定) |動画ビットレート
-b:a     |(無指定) |音声ビットレート
-s       |(無指定) |映像サイズ(例:1280x720)
-r       |(無指定) |映像フレームレート(例:24)
-
-注意: ffmpegが対応しているコーデックとフォーマットのみ利用できます
-
-ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
-ffmpegを使用しないパススルー再生が可能です
+[動画パラメータ](#video-parametor)参照
 
 ### <a name="recorded"></a> <font color="#c24186">/recorded</font>
 <!-- 17/4/2 γ -->
@@ -440,12 +397,7 @@ ffmpegを使用しないパススルー再生が可能です
 
 **Parameters**
 
-key   |default  |memo
-------|---------|-----
-pos   |7        |プレビュー位置(秒数)
-width |320      |横幅をピクセル単位で指定
-height|180      |縦幅
-size  |320x180  |横x縦をピクセル単位で指定 (優先)
+[画像パラメータ](#image-parametor)参照
 
 ### <a name="recorded-program-watch"></a> <font color="#c24186">/recorded/:programId/watch</font>
 <!-- 17/4/2 γ -->
@@ -467,7 +419,7 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 **Parameters**
 
-[/recording/:programId/watch](#recording-program-watch) 参照
+[動画パラメータ](#video-parametor)参照
 
 ### <a name="channel-channel-logo"></a> <font color="#c24186">/channel/:programId/logo</font>
 <!-- 17/4/2 γ -->
@@ -479,4 +431,47 @@ size  |320x180  |横x縦をピクセル単位で指定 (優先)
 
 **Methods:** GET
 
-<!--  -->
+## <a name="parametor"></a> <font color="#c24186">Parametors</font>
+### <a name="image-parametor"></a> <font color="#c24186">Image Parametor</font>
+key   |default  |memo
+------|---------|-----
+pos   |7        |プレビュー位置(秒数)
+width |320      |横幅をピクセル単位で指定
+height|180      |縦幅
+size  |320x180  |横x縦をピクセル単位で指定 (優先)
+
+注意: recording（録画中）はposの指定が出来ません。
+
+### <a name="video-parametor"></a> <font color="#c24186">Video Parametor</font>
+
+* xspf: XSPFプレイリスト
+
+key     |default  |memo
+--------|---------|-----
+ext     |m2ts     |m2ts, f4v, flv, webm, asfから指定
+prefix  |         |
+
+これに合わせて以下のパラメーターを指定できます。
+
+* m2ts, webm, mp4: トランスコード・ストリーミング再生
+
+key     |default  |memo
+--------|---------|-----
+ss      |(無指定) |開始位置を秒数で指定。指定しないとライブ再生。
+t       |(無指定) |秒数を指定するとその長さだけ変換。
+f       |(自動)   |コンテナフォーマット。 mpegts, flv, asf, webm
+c:v     |(自動)   |動画コーデック。 copy, libvpx, flv, libx264, wmv2
+c:a     |(自動)   |音声コーデック。 copy, libvorbis, libfdk_aac, wmav2
+b:v     |(無指定) |動画ビットレート
+b:a     |(無指定) |音声ビットレート
+s       |(無指定) |映像サイズ(例:1280x720)
+r       |(無指定) |映像フレームレート(例:24)
+
+注意: ffmpegが対応しているコーデックとフォーマットのみ利用できます
+
+ヒント: **m2ts**ではデフォルト(パラメーター無指定)でリクエストした場合
+ffmpegを使用しないパススルー再生が可能です
+
+
+## About
+この文書は 2017/04/02 現在最新コミットである Chinachu γ `f1a8254` に準拠しています。
