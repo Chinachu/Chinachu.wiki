@@ -1,4 +1,5 @@
 ### Debian jessie/stretch/sid (systemd)
+※Node.js の奇数バージョンは不安定故にサポートされず、**Mirakurunもインストールできません**。通常環境における偶数バージョンの利用は Node.js 公式でも推奨されています。
 ```sh
 sudo apt-get install build-essential curl git-core vainfo
 
@@ -73,6 +74,7 @@ echo [] > rules.json
 ```
 
 ## 6. サービス開始・スタートアップ登録
+※古い方法で Chinachu を起動していた場合はこの手順の前に削除しないと重複して起動してしまいます。
 ```sh
 sudo pm2 start processes.json
 sudo pm2 save
