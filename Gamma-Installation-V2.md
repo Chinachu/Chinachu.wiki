@@ -51,9 +51,9 @@ vim config.json
 * `"mirakurunPath"` または `"schedulerMirakurunPath"` で Mirakurun の接続先を指定できます。デフォルトは `/var/run/mirakurun.sock` です。
 * `"storageLowSpaceThresholdMB"` は MB 単位でストレージの限界閾値を設定できます。これは次の設定に影響します。
 * `"storageLowSpaceAction"` は限界閾値を超えたときの挙動です。
- * `"none"`: 何もしません
- * `"stop"`: 録画を停止します
- * `"remove"`: 一番古い録画を削除していきます (推奨)
+  * `"none"`: 何もしません
+  * `"stop"`: 録画を停止します
+  * `"remove"`: 一番古い録画を削除していきます (推奨)
 * `"storageLowSpaceNotifyTo"` で限界閾値を超えたときのメールアラート通知先を設定できます。文字列です。
 * `"storageLowSpaceCommand"` で限界閾値を超えたときに実行するコマンドを設定できます。
 
