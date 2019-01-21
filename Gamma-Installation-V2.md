@@ -3,7 +3,7 @@
 ```sh
 sudo apt-get install build-essential curl git-core vainfo
 
-curl -sL https://deb.nodesource.com/setup_8.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
 sudo apt-get install -y nodejs
 
 sudo npm install pm2 -g
@@ -39,7 +39,7 @@ curl -X PUT "http://localhost:40772/api/config/channels/scan"
 git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
 cd ~/chinachu/
 ./chinachu installer
-# Auto を選択
+# Auto を選択 (ARM の場合は Node.js のインストールはできません)
 ```
 ## 4. 設定
 ```
