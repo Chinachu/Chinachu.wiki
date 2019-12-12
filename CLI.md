@@ -54,7 +54,7 @@ sudo insserv chinachu-wui
 
 * options
  * -s, --simulation: シミュレーションモード
- * -f, --force: EPGデータ破棄＆再取得
+ * -f, --force: EPGデータ破棄＆再取得 (現在は廃止)
 
 ### <a name="cleanup"></a> <font color="#c24186">cleanup</font>
 
