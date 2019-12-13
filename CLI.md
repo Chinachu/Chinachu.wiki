@@ -7,6 +7,7 @@ Chinachu CLI Document
 * このコマンドによりNode.js等の実行環境を自動構築することができます。
 * 全てChinachuが置いてあるディレクトリの下にインストールされます。
 * システムをアップデートした際は再実行することをお勧めします。(設定ファイル等に影響はありません)
+* ARMの場合、nodejsのインストールはできません。wikiを参考に設定してください。
 
 ```bash
 $ ./chinachu installer
@@ -48,7 +49,7 @@ sudo insserv chinachu-operator
 sudo insserv chinachu-wui
 ```
 
-ちなみにCLIのみ利用したい場合はwuiは必要ありません。
+ちなみにCLIのみ利用したい場合はwuiは必要ありません。また、サービスはPM2で管理することを推奨します。
 
 ### <a name="update"></a> <font color="#c24186">update</font> <font color="#aaa">[options]</font>
 
