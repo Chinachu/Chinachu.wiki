@@ -36,7 +36,7 @@ curl -X PUT "http://localhost:40772/api/config/channels/scan"
 
 ## 3. Gitリポジトリからクローン・インストール
 ```
-git clone git://github.com/kanreisa/Chinachu.git ~/chinachu
+git clone git://github.com/Chinachu/Chinachu.git ~/chinachu
 cd ~/chinachu/
 ./chinachu installer
 # Auto を選択 (ARM の場合は Node.js のインストールはできません。wikiを参考に設定してください。)
