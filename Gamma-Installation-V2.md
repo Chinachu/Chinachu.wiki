@@ -1,5 +1,5 @@
 ### Debian jessie/stretch/sid (systemd)
-※Node.js の奇数バージョンは不安定故にサポートされず、**Mirakurunもインストールできません**。通常環境における偶数バージョンの利用は Node.js 公式でも推奨されています。
+※Node.js の奇数バージョンは不安定故にサポートされず、**Dockerを使わない場合Mirakurunもインストールできません**。通常環境における偶数バージョンの利用は Node.js 公式でも推奨されています。
 ```sh
 sudo apt-get install build-essential curl git-core vainfo
 
@@ -17,7 +17,7 @@ Chinachu Gamma は Mirakurun が必須です。導入が未だの場合は下記
 
 ### チャンネルスキャン (mirakurun@2.1.0～)
 
-地上波に限り、チャンネルスキャンできるようになりました。チャンネル設定ミス等を防ぐことができます。
+チャンネルスキャンできるようになりました。チャンネル設定ミス等を防ぐことができます。
 平日の日中等、放送休止がない時間帯のスキャンをお勧めします。
 
 ![](https://yabumi.cc/159f3cddffd314b82e6eac2d.gif)
