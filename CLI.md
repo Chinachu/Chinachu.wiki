@@ -49,7 +49,7 @@ sudo insserv chinachu-operator
 sudo insserv chinachu-wui
 ```
 
-ちなみにCLIのみ利用したい場合はwuiは必要ありません。また、サービスはPM2で管理することを推奨します。
+ちなみにCLIのみ利用したい場合はwuiは必要ありません。
 
 ### <a name="update"></a> <font color="#c24186">update</font> <font color="#aaa">[options]</font>
 
