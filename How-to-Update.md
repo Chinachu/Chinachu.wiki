@@ -1,5 +1,8 @@
 ### Quick Update
 
+- Chinachu γ 最終アップデートで Node.js v14 に対応しました。
+- 上手くいかない場合は下記マニュアルアップデートをお試しください。
+
 ```
 ./chinachu updater
 ```
