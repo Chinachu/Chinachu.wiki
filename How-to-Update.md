@@ -17,3 +17,8 @@ Chinachuのアップデート内容にはNodeや関連モジュールのバー�
 ./chinachu installer
 ```
 ※インストールの途中で失敗する場合、ライブラリ等が不足していることも考えられます。[[Gamma-Installation]]ページで必要なライブラリをチェックしてください。
+
+### Raspberry Pi 等で installer を使わず Node.js を使用している場合
+
+- Chinachu γ 最終アップデートで Node.js v14 に対応しました。
+- Node.js v14 のインストールをお願いします。 (注意: v16 では動きません)
